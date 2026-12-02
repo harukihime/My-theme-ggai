@@ -2,7 +2,7 @@
 // @name         Chiikawa Theme v2
 // @author       Lang Suong
 // @namespace    http://aistudio.google.com/
-// @version      4.1.1
+// @version      4.1.2
 // @description  Chiikawa Theme + Siêu mượt chống lag
 // @match        https://aistudio.google.com/*
 // @run-at       document-start
