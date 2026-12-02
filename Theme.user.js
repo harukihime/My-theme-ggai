@@ -1,21 +1,16 @@
 // ==UserScript==
 // @name         Chiikawa Theme v2
-// @author       Lang Suong
+// @author        Lang Suong
 // @namespace    http://aistudio.google.com/
-// @version      4.1.2
+// @version      4.0
 // @description  Chiikawa Theme + Siêu mượt chống lag
 // @match        https://aistudio.google.com/*
-// @run-at       document-start
+// @match        https://studio.google.com/*
 // @updateURL    https://raw.githubusercontent.com/harukihime/My-theme-ggai/refs/heads/main/Theme.user.js
 // @downloadURL  https://raw.githubusercontent.com/harukihime/My-theme-ggai/refs/heads/main/Theme.user.js
-// @noframes
-// @grant        GM_getValue
-// @grant        GM_setValue
-// @grant        GM_deleteValue
-// @grant        GM_addStyle
+// @run-at       document-start
 // @grant        GM_xmlhttpRequest
-// @grant        unsafeWindow
-// @connect      docs.google.com
+// @connect      discord.com
 // ==/UserScript==
 
 (function () {
@@ -427,13 +422,9 @@
                 #ck-modal.open{display:flex}
                 #ck-modal-box{background:var(--ck-bg);border:3px solid var(--ck-border);box-shadow:0 8px 0 var(--ck-accent);border-radius:26px;width:100%;max-width:400px;max-height:82vh;display:flex;flex-direction:column;overflow:hidden;color:var(--ck-text);font-family:var(--ck-font)!important;overscroll-behavior:contain;touch-action:auto}
                 .ck-modal-head{padding:14px 16px 10px 16px;border-bottom:2px dashed var(--ck-border);flex-shrink:0}
-                .ck-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:10px}
-                .ck-tab-btn{padding:7px 2px;border-radius:12px;border:2px solid var(--ck-border);background:var(--ck-card);color:var(--ck-text);font-weight:700;font-size:11px;white-space:nowrap;cursor:pointer;text-align:center;opacity:.85}
+                .ck-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+                .ck-tab-btn{padding:7px 4px;border-radius:12px;border:2px solid var(--ck-border);background:var(--ck-card);color:var(--ck-text);font-weight:700;font-size:12px;cursor:pointer;text-align:center;opacity:.85}
                 .ck-tab-btn.active{background:var(--ck-accent);color:var(--ck-btn-text);opacity:1}
-                .ck-fb-chips{display:flex;gap:6px;flex-wrap:wrap;border-radius:12px;padding:2px}
-                .ck-fb-chip{padding:6px 14px;border-radius:999px;border:2px solid var(--ck-border);background:var(--ck-card);color:var(--ck-text);font-size:12px;font-weight:700;cursor:pointer}
-                .ck-fb-chip.active{background:var(--ck-accent);color:var(--ck-btn-text)}
-                .ck-fb-invalid{border-color:#e57399!important;box-shadow:0 0 0 2px rgba(229,115,153,.28)!important}
                 .ck-modal-body{padding:14px 16px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;flex:1}
                 .ck-tab-panel{display:none}
                 .ck-tab-panel.active{display:block}
@@ -1054,9 +1045,8 @@
             }
         }
 
-        const pageWin = (typeof unsafeWindow !== 'undefined') ? unsafeWindow : window;
-        const origScrollIntoView = pageWin.Element.prototype.scrollIntoView;
-        pageWin.Element.prototype.scrollIntoView = function (arg) {
+        const origScrollIntoView = Element.prototype.scrollIntoView;
+        Element.prototype.scrollIntoView = function (arg) {
             const turn = this && this.closest ? this.closest('ms-chat-turn.ck-note-card') : null;
             if (turn && (turn.classList.contains('ck-ultra-hidden') || turn.classList.contains('ck-collapsed'))) {
                 expandTurnCard(turn, true);
@@ -1260,8 +1250,8 @@
             checkOverlayOpen();
             setTimeout(() => { checkChatRouteChange(); decorateChatTurns(); }, 120);
         }
-        const origPushState = pageWin.history.pushState; pageWin.history.pushState = function () { const r = origPushState.apply(this, arguments); onRouteChangeInstant(); return r; };
-        const origReplaceState = pageWin.history.replaceState; pageWin.history.replaceState = function () { const r = origReplaceState.apply(this, arguments); onRouteChangeInstant(); return r; };
+        const origPushState = history.pushState; history.pushState = function () { const r = origPushState.apply(this, arguments); onRouteChangeInstant(); return r; };
+        const origReplaceState = history.replaceState; history.replaceState = function () { const r = origReplaceState.apply(this, arguments); onRouteChangeInstant(); return r; };
         window.addEventListener('popstate', onRouteChangeInstant);
 
         let cachedPromptBox = null;
@@ -1444,12 +1434,11 @@
             window.addEventListener('mouseup', onDragEnd, { passive: true });
 
             const modal = document.createElement('div'); modal.id = 'ck-modal';
-            modal.innerHTML = `<div id="ck-modal-box"><div class="ck-modal-head"><div style="display:flex; justify-content:space-between; align-items:center;"><h3 style="margin:0; font-size:16px;">🌸 Cài đặt</h3><button id="ck-close-modal" class="ck-btn-small">Đóng ✕</button></div><div class="ck-tabs"><button class="ck-tab-btn active" data-tab="tab-profile">👤 Hồ sơ</button><button class="ck-tab-btn" data-tab="tab-style">🎨 Theme</button><button class="ck-tab-btn" data-tab="tab-ooc">⚡ Tối ưu</button><button class="ck-tab-btn" data-tab="tab-feedback">💌 Góp ý</button></div></div><div class="ck-modal-body" id="ck-modal-body">
+            modal.innerHTML = `<div id="ck-modal-box"><div class="ck-modal-head"><div style="display:flex; justify-content:space-between; align-items:center;"><h3 style="margin:0; font-size:16px;">🌸 Cài đặt</h3><button id="ck-close-modal" class="ck-btn-small">Đóng ✕</button></div><div class="ck-tabs"><button class="ck-tab-btn active" data-tab="tab-profile">👤 Hồ sơ</button><button class="ck-tab-btn" data-tab="tab-style">🎨 Theme</button><button class="ck-tab-btn" data-tab="tab-ooc">⚡ Tối ưu</button></div></div><div class="ck-modal-body" id="ck-modal-body">
                 <div id="tab-profile" class="ck-tab-panel active"><div class="ck-section"><div class="ck-profile-grid"><div class="ck-profile-col"><div class="ck-profile-role-tag">🌷 User</div><div id="ck-user-avt-preview" class="ck-avt-circle-preview" title="Chạm để đổi ảnh">🌷</div><div class="ck-profile-avt-actions"><button id="ck-user-avt-btn" class="ck-btn-small">📷 Ảnh</button><button id="ck-user-avt-clear" class="ck-btn-small">✕</button></div><input type="text" id="ck-user-name" placeholder="Tên User..." class="ck-input ck-profile-name-input"/><input type="file" id="ck-user-avt" accept="image/*" style="display:none;"/></div><div class="ck-profile-col"><div class="ck-profile-role-tag">✨ Char</div><div id="ck-ai-avt-preview" class="ck-avt-circle-preview" title="Chạm để đổi ảnh">✨</div><div class="ck-profile-avt-actions"><button id="ck-ai-avt-btn" class="ck-btn-small">📷 Ảnh</button><button id="ck-ai-avt-clear" class="ck-btn-small">✕</button></div><input type="text" id="ck-ai-name" placeholder="Tên Char" class="ck-input ck-profile-name-input"/><input type="file" id="ck-ai-avt" accept="image/*" style="display:none;"/></div></div></div><div class="ck-section"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;"><span style="font-weight:700; font-size:13px;">🎵 Nhạc nền</span><div style="display:flex; gap:5px; align-items:center;"><button id="ck-music-toggle" class="ck-btn-small">▶ Phát nhạc</button><button id="ck-music-clear" class="ck-btn-small" title="Tắt & xóa nhạc nền">✕</button></div></div><div style="font-size:12px; margin-bottom:6px;">Bài: <strong id="ck-music-label"></strong></div><input type="range" id="ck-volume-range" min="0" max="1" step="0.05" value="${cfg.musicVolume ?? 0.7}" style="width:100%; margin-bottom:8px;"><input type="file" id="ck-music-file" accept="audio/*,video/*,.mp3,.m4a,.wav,.aac,.ogg,.mov,.mp4" class="ck-input" style="padding:4px; margin-bottom:6px;"/><div style="display:flex; gap:6px;"><input type="text" id="ck-music-url" placeholder="Dán link YouTube hoặc .mp3..." class="ck-input"/><button id="ck-music-save-url" class="ck-btn-small">Lưu</button></div><div id="ck-yt-slot" style="display:none; width:100%; height:150px; margin-top:8px; border-radius:12px;"></div><div id="ck-yt-hint" style="display:none; font-size:11px; opacity:0.78; margin-top:4px;">💡 Nếu iOS chặn tự phát, chạm 1 lần vào khung YouTube ở trên rồi đóng cài đặt vẫn nghe bình thường.</div></div></div>
                 <div id="tab-style" class="ck-tab-panel"><div class="ck-subtab-bar"><button type="button" class="ck-subtab-btn active" data-subtab="subtab-colors">màu sắc</button><button type="button" class="ck-subtab-btn" data-subtab="subtab-fonts">kiểu chữ</button></div><div id="subtab-colors" class="ck-subtab-panel active"><div class="ck-palette-head"><strong>bảng màu</strong><span>14 lựa chọn · sáng | tối</span></div><div id="ck-theme-grid" class="ck-theme-grid"></div><div id="ck-custom-color-box" class="ck-section" style="display:${cfg.themePreset === 'custom' ? 'block' : 'none'};"><div style="font-weight:700; font-size:12.5px; margin-bottom:4px;">🎨 Tùy chỉnh màu riêng</div><div class="ck-color-grid"><div class="ck-color-item"><span>Nền ngoài</span><input type="color" id="ck-c-bg" value="${cfg.customColors.bg}"/></div><div class="ck-color-item"><span>Trong viền</span><input type="color" id="ck-c-card" value="${cfg.customColors.card}"/></div><div class="ck-color-item"><span>Viền khung</span><input type="color" id="ck-c-border" value="${cfg.customColors.border}"/></div><div class="ck-color-item"><span>Màu nút & Sao</span><input type="color" id="ck-c-accent" value="${cfg.customColors.accent}"/></div><div class="ck-color-item" style="grid-column:span 2;"><span>Màu chữ</span><input type="color" id="ck-c-text" value="${cfg.customColors.text}"/></div></div></div><div class="ck-section"><div class="ck-row"><label>🫧 Ảnh Icon cho nút tròn</label><div style="display:flex; gap:6px;"><input type="file" id="ck-icon-file" accept="image/*" class="ck-input" style="padding:4px;"/><button id="ck-icon-clear" class="ck-btn-small">Mặc định</button></div></div><div class="ck-row" style="display:flex; flex-direction:column; gap:8px; margin-top:10px;"><label style="margin:0; display:flex; align-items:center; gap:6px;"><input type="checkbox" id="ck-toggle-note-deco" ${cfg.showNoteDeco ? 'checked' : ''}/> Hiện sticker trên góc khung (Hoa, Bánh, Sao, Cá, Gậy, Hạt dẻ)</label><label style="margin:0; display:flex; align-items:center; gap:6px;"><input type="checkbox" id="ck-lock-bubble" ${cfg.lockBubble ? 'checked' : ''}/> 🔒 Khóa cố định vị trí nút tròn</label></div></div></div>
                 <div id="subtab-fonts" class="ck-subtab-panel"><div class="ck-section"><div class="ck-palette-head" style="margin-bottom:10px;"><strong>font chữ</strong></div><div class="ck-row"><label>nội dung (body)</label><select id="ck-font-select" class="ck-select"></select></div><div class="ck-row"><label>tiêu đề (heading)</label><select id="ck-heading-font-select" class="ck-select"></select></div><div class="ck-row"><label>code / monospace</label><select id="ck-mono-font-select" class="ck-select"></select></div><div class="ck-row"><label>cỡ chữ</label><div class="ck-size-row"><button type="button" id="ck-font-size-dec" class="ck-btn-small">−</button><input type="range" id="ck-font-size-range" min="11" max="22" step="1" value="${cfg.fontSize || 14}"/><button type="button" id="ck-font-size-inc" class="ck-btn-small">+</button><span id="ck-font-size-val" class="ck-size-badge">${cfg.fontSize || 14}px</span></div></div></div><div class="ck-palette-head"><strong>xem trước</strong></div><div id="ck-font-preview" class="ck-font-preview-box"><div class="ck-prev-heading">Test tiêu đề</div><div class="ck-prev-body">“Alo” <span class="ck-prev-strong">thank you</span> <span class="ck-prev-em">good bye</span><div style="margin-top:6px;">Tiếng Việt đủ dấu: ắ ằ ẳ ẵ ặ ơ ư đ ·</div></div><div class="ck-prev-code">code = "alo";</div></div></div></div>
                 <div id="tab-ooc" class="ck-tab-panel"><div class="ck-section"><div style="font-weight:700; font-size:13px; margin-bottom:8px;">🚀 Tối ưu chống lag (Khi nhiều Token)</div><div class="ck-row" style="display:flex; flex-direction:column; gap:8px;"><label style="margin:0; display:flex; align-items:center; gap:6px;"><input type="checkbox" id="ck-ultra-light" ${cfg.ultraLightMode ? 'checked' : ''}/> 🚀 Chế độ Siêu mượt (Ẩn hẳn tin quá cũ)</label><label style="margin:0; display:flex; align-items:center; gap:6px;"><input type="checkbox" id="ck-collapse-old" ${cfg.collapseOldTurns ? 'checked' : ''}/> Tự động thu gọn tin nhắn cũ</label><div style="display:flex; align-items:center; justify-content:space-between; gap:8px;"><span style="font-size:12px; font-weight:700;">Số tin mới giữ mở:</span><select id="ck-keep-count" class="ck-select" style="width:96px; padding:4px 8px;"><option value="2">2 tin</option><option value="3">3 tin</option><option value="4">4 tin</option><option value="5">5 tin</option><option value="6">6 tin</option><option value="7">7 tin</option><option value="8">8 tin</option><option value="9">9 tin</option><option value="10">10 tin</option></select></div><label style="margin:0; display:flex; align-items:center; gap:6px;"><input type="checkbox" id="ck-hide-thinking" ${cfg.hideThinking ? 'checked' : ''}/> Tự động ẩn mọi khối Thinking</label></div><div style="display:flex; gap:6px; margin-top:8px;"><button id="ck-collapse-now" class="ck-btn-small" style="flex:1;">Thu gọn bớt</button><button id="ck-expand-all" class="ck-btn-small" style="flex:1;">Mở tất cả</button></div></div><div class="ck-section"><div style="font-weight:700; font-size:13px; margin-bottom:8px;">⚡ Danh sách Quick OOC</div><div id="ck-ooc-list"></div><hr style="border:none; border-top:1.5px dashed var(--ck-border); margin:10px 0; opacity:0.5;"/><div style="font-weight:700; font-size:12.5px; margin-bottom:6px;">➕ Thêm lệnh mới</div><div class="ck-row"><input type="text" id="ck-new-ooc-label" placeholder="Tên nút ngắn (VD: 🌸 Đổi góc nhìn)" class="ck-input" style="margin-bottom:6px;"/><textarea id="ck-new-ooc-text" rows="2" placeholder="Nội dung lệnh OOC muốn chèn..." class="ck-textarea"></textarea></div><button id="ck-add-ooc-btn" class="ck-btn-small" style="width:100%; padding:8px;">+ Lưu lệnh mới</button></div></div>
-                <div id="tab-feedback" class="ck-tab-panel"><div class="ck-section"><div style="font-weight:700; font-size:14px; margin-bottom:4px;">💌 Hòm thư góp ý</div><div style="font-size:11.5px; opacity:0.82; line-height:1.45; margin-bottom:10px;">Mọi góp ý sẽ được lưu lại và gửi cho Lang Suong dưới hình thức ẩn danh.</div><div id="ck-fb-fields"><div style="font-size:12px; opacity:0.8;">Đang chuẩn bị...</div></div><div id="ck-fb-status" style="font-size:12px; font-weight:700; margin:6px 0 8px; min-height:16px;"></div><div id="ck-fb-actions" style="display:none; gap:6px;"><button type="button" id="ck-fb-copy" class="ck-btn-small">chép</button><button type="button" id="ck-fb-clear" class="ck-btn-small" style="margin-left:auto;">xóa</button><button type="button" id="ck-fb-send" class="ck-btn-small" style="background:var(--ck-accent); color:var(--ck-btn-text); padding:6px 14px;">gửi 💌</button></div></div></div>
             </div></div>`;
             document.body.appendChild(modal);
 
@@ -1650,261 +1639,6 @@
                 const current = getConfig(); current.oocList.push({ label, text }); setConfig(current, { ooc: true });
                 document.getElementById('ck-new-ooc-label').value = ''; document.getElementById('ck-new-ooc-text').value = ''; renderOOCList();
             };
-
-            const FB_FORM_ID = '1FAIpQLSeFlzVhPDfTOetouvhM3M1HTnQJ6--P9pRiliZlqj-vq3Qu7A';
-            const FB_VIEW_URL = `https://docs.google.com/forms/d/e/${FB_FORM_ID}/viewform`;
-            const FB_POST_URL = `https://docs.google.com/forms/d/e/${FB_FORM_ID}/formResponse`;
-            const FB_MAX_LEN = 1500, FB_COOLDOWN = 30000, FB_MAX_DAY = 5;
-            let fbFields = null, fbFbzx = '', fbLoading = false;
-            const fbFieldsBox = document.getElementById('ck-fb-fields');
-            const fbStatus = document.getElementById('ck-fb-status');
-            const fbActions = document.getElementById('ck-fb-actions');
-
-            function getFbMeta() {
-                const c = getConfig();
-                return `v4.2 · ${window.innerWidth}x${window.innerHeight} · ${c.themePreset} · ${c.fontSize || 14}px`;
-            }
-            function checkFbRateLimit() {
-                const now = Date.now();
-                let sent = [];
-                try { sent = JSON.parse(localStorage.getItem('ck_fb_sent') || '[]'); } catch {}
-                if (!Array.isArray(sent)) sent = [];
-                sent = sent.filter(t => typeof t === 'number' && (now - t) < 86400000);
-                if (sent.length && (now - sent[sent.length - 1]) < FB_COOLDOWN) {
-                    const wait = Math.ceil((FB_COOLDOWN - (now - sent[sent.length - 1])) / 1000);
-                    return { ok: false, why: `Vừa gửi xong — đợi ${wait} giây rồi gửi tiếp nhé.` };
-                }
-                if (sent.length >= FB_MAX_DAY) {
-                    return { ok: false, why: `Hôm nay bạn đã gửi ${FB_MAX_DAY} lần rồi — mai gửi tiếp nhé.` };
-                }
-                return { ok: true, list: sent };
-            }
-            function postFeedbackData(params) {
-                return new Promise((resolve) => {
-                    const fallbackFetch = () => {
-                        try {
-                            fetch(FB_POST_URL, { method: 'POST', mode: 'no-cors', credentials: 'omit', body: params })
-                                .then(() => resolve({ ok: true, how: 'fetch' }), () => resolve({ ok: false, why: 'không kết nối được' }));
-                        } catch { resolve({ ok: false, why: 'không kết nối được' }); }
-                    };
-                    if (typeof GM_xmlhttpRequest !== 'function') { fallbackFetch(); return; }
-                    try {
-                        GM_xmlhttpRequest({
-                            method: 'POST',
-                            url: FB_POST_URL,
-                            data: params.toString(),
-                            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-                            timeout: 15000,
-                            anonymous: true,
-                            onload: (r) => resolve((r.status === 0 || (r.status >= 200 && r.status < 400)) ? { ok: true, how: 'gm' } : { ok: false, why: `biểu mẫu từ chối (mã ${r.status}) — kiểm tra lại Form` }),
-                            onerror: () => resolve({ ok: false, why: 'không kết nối được' }),
-                            ontimeout: () => resolve({ ok: false, why: 'quá thời gian chờ' })
-                        });
-                    } catch { fallbackFetch(); }
-                });
-            }
-            function renderFeedbackFields() {
-                if (!fbFields || !fbFields.length) {
-                    fbFieldsBox.innerHTML = `<div style="font-size:12px; opacity:0.8;">Không tìm thấy câu hỏi nào. <a href="${FB_VIEW_URL}" target="_blank" style="text-decoration:underline; font-weight:700;">Mở Form trực tiếp ↗</a></div>`;
-                    fbActions.style.display = 'none';
-                    return;
-                }
-                fbFieldsBox.innerHTML = '';
-                fbFields.forEach((f) => {
-                    const row = document.createElement('div');
-                    row.className = 'ck-row';
-                    const lbl = document.createElement('label');
-                    lbl.textContent = f.title + (f.required ? ' ' : '');
-                    if (f.required) {
-                        const star = document.createElement('span');
-                        star.style.color = '#e57399';
-                        star.textContent = '*';
-                        lbl.appendChild(star);
-                    }
-                    row.appendChild(lbl);
-                    if (f.help) {
-                        const help = document.createElement('div');
-                        help.style.cssText = 'font-size:11px; opacity:0.75; margin:-2px 0 5px;';
-                        help.textContent = f.help;
-                        row.appendChild(help);
-                    }
-                    if ((f.type === 2 || f.type === 3 || f.type === 4 || f.type === 5) && f.options.length > 0) {
-                        const chips = document.createElement('div');
-                        chips.className = 'ck-fb-chips';
-                        f._el = chips;
-                        f.options.forEach((opt) => {
-                            const btn = document.createElement('button');
-                            btn.type = 'button';
-                            btn.className = 'ck-fb-chip';
-                            btn.textContent = opt;
-                            const isActive = Array.isArray(f.value) ? f.value.includes(opt) : f.value === opt;
-                            if (isActive) btn.classList.add('active');
-                            btn.onclick = () => {
-                                chips.classList.remove('ck-fb-invalid');
-                                fbStatus.textContent = '';
-                                if (f.type === 4) {
-                                    btn.classList.toggle('active');
-                                    f.value = Array.from(chips.querySelectorAll('.ck-fb-chip.active')).map(b => b.textContent);
-                                } else {
-                                    chips.querySelectorAll('.ck-fb-chip').forEach(b => b.classList.remove('active'));
-                                    btn.classList.add('active');
-                                    f.value = opt;
-                                }
-                            };
-                            chips.appendChild(btn);
-                        });
-                        row.appendChild(chips);
-                    } else if (f.type === 0) {
-                        const inp = document.createElement('input');
-                        inp.type = 'text';
-                        inp.maxLength = FB_MAX_LEN;
-                        inp.className = 'ck-input';
-                        inp.placeholder = 'Nhập câu trả lời...';
-                        inp.value = String(f.value || '');
-                        inp.oninput = () => { f.value = inp.value; inp.classList.remove('ck-fb-invalid'); inp.removeAttribute('aria-invalid'); };
-                        f._el = inp;
-                        row.appendChild(inp);
-                    } else {
-                        const ta = document.createElement('textarea');
-                        ta.rows = f.required ? 2 : 3;
-                        ta.maxLength = FB_MAX_LEN;
-                        ta.className = 'ck-textarea';
-                        ta.placeholder = f.required ? 'Nhập nội dung góp ý...' : 'ý tưởng, tính năng muốn có... (không bắt buộc)';
-                        ta.value = String(f.value || '');
-                        ta.oninput = () => { f.value = ta.value; ta.classList.remove('ck-fb-invalid'); ta.removeAttribute('aria-invalid'); };
-                        f._el = ta;
-                        row.appendChild(ta);
-                    }
-                    fbFieldsBox.appendChild(row);
-                });
-                fbActions.style.display = 'flex';
-            }
-
-            function loadFeedbackForm() {
-                if (fbFields || fbLoading) return;
-                const showLoadErr = (msg) => {
-                    fbFieldsBox.innerHTML = `<div style="font-size:12px; line-height:1.5;">${msg}<br><div style="display:flex; gap:8px; align-items:center; margin-top:6px;"><button type="button" id="ck-fb-retry" class="ck-btn-small">↻ Thử tải lại</button><a href="${FB_VIEW_URL}" target="_blank" style="text-decoration:underline; font-weight:700;">Mở Form trực tiếp ↗</a></div></div>`;
-                    const rBtn = document.getElementById('ck-fb-retry');
-                    if (rBtn) rBtn.onclick = () => loadFeedbackForm();
-                };
-                if (typeof GM_xmlhttpRequest !== 'function') {
-                    showLoadErr('Cần bật quyền <code>GM_xmlhttpRequest</code> trong header để tải biểu mẫu.');
-                    return;
-                }
-                fbLoading = true;
-                fbFieldsBox.innerHTML = '<div style="font-size:12px; opacity:0.8;">⏳ Đang tải biểu mẫu góp ý...</div>';
-                GM_xmlhttpRequest({
-                    method: 'GET',
-                    url: FB_VIEW_URL,
-                    timeout: 15000,
-                    anonymous: true,
-                    onload: (res) => {
-                        fbLoading = false;
-                        try {
-                            const html = res.responseText || '';
-                            const m = html.match(/FB_PUBLIC_LOAD_DATA_\s*=\s*(\[[\s\S]*?\]);\s*<\/script>/);
-                            if (!m) throw new Error('no_data');
-                            const data = JSON.parse(m[1]);
-                            const fbzxM = html.match(/name="fbzx"\s+value="([^"]+)"/i);
-                            if (fbzxM) fbFbzx = fbzxM[1];
-                            const rawItems = (data && data[1] && Array.isArray(data[1][1])) ? data[1][1] : [];
-                            fbFields = [];
-                            rawItems.forEach((q) => {
-                                if (!q || !q[4] || !q[4][0] || !q[4][0][0]) return;
-                                const meta = q[4][0];
-                                const opts = Array.isArray(meta[1]) ? meta[1].map(o => o && o[0]).filter(v => typeof v === 'string' && v.length > 0) : [];
-                                fbFields.push({
-                                    entry: 'entry.' + meta[0],
-                                    title: String(q[1] || 'Câu hỏi'),
-                                    help: q[2] ? String(q[2]) : '',
-                                    type: Number(q[3] || 0),
-                                    required: meta[2] === 1,
-                                    options: opts,
-                                    value: (Number(q[3]) === 4) ? [] : ''
-                                });
-                            });
-                            renderFeedbackFields();
-                        } catch {
-                            showLoadErr('Chưa tải được biểu mẫu (kiểm tra Form đã bấm Xuất bản và không bắt đăng nhập).');
-                        }
-                    },
-                    onerror: () => { fbLoading = false; showLoadErr('Lỗi mạng khi tải biểu mẫu.'); },
-                    ontimeout: () => { fbLoading = false; showLoadErr('Quá thời gian chờ khi tải biểu mẫu.'); }
-                });
-            }
-
-            const fbTabBtn = modal.querySelector('.ck-tab-btn[data-tab="tab-feedback"]');
-            if (fbTabBtn) fbTabBtn.addEventListener('click', loadFeedbackForm);
-
-            document.getElementById('ck-fb-clear').onclick = () => {
-                if (!fbFields) return;
-                fbFields.forEach(f => { f.value = (f.type === 4) ? [] : ''; });
-                fbStatus.textContent = '';
-                renderFeedbackFields();
-            };
-
-            document.getElementById('ck-fb-copy').onclick = async () => {
-                if (!fbFields) return;
-                const txt = fbFields.map(f => {
-                    const v = Array.isArray(f.value) ? f.value.join(', ') : String(f.value || '').trim();
-                    return `${f.title}: ${v || '—'}`;
-                }).join('\n') + `\n(${getFbMeta()})`;
-                try { await navigator.clipboard.writeText(txt); } catch {
-                    const ta = document.createElement('textarea'); ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
-                    document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
-                }
-                fbStatus.textContent = '✓ Đã chép nội dung góp ý!';
-            };
-
-            document.getElementById('ck-fb-send').onclick = async () => {
-                if (!fbFields || !fbFields.length) return;
-                for (let i = 0; i < fbFields.length; i++) {
-                    const f = fbFields[i];
-                    const empty = Array.isArray(f.value) ? f.value.length === 0 : !String(f.value || '').trim();
-                    if (f.required && empty) {
-                        if (f._el) {
-                            f._el.classList.add('ck-fb-invalid');
-                            f._el.setAttribute('aria-invalid', 'true');
-                            try { f._el.focus({ preventScroll: false }); } catch {}
-                        }
-                        fbStatus.textContent = `Còn thiếu ô bắt buộc: “${f.title}”.`;
-                        return;
-                    }
-                }
-                const lim = checkFbRateLimit();
-                if (!lim.ok) { fbStatus.textContent = lim.why; return; }
-
-                const sendBtn = document.getElementById('ck-fb-send');
-                sendBtn.disabled = true; sendBtn.textContent = 'đang gửi…'; fbStatus.textContent = '';
-
-                let noteIdx = -1;
-                for (let i = fbFields.length - 1; i >= 0; i--) {
-                    if (fbFields[i].options.length === 0) { noteIdx = i; break; }
-                }
-                const params = new URLSearchParams();
-                const metaStr = `(${getFbMeta()})`;
-                fbFields.forEach((f, idx) => {
-                    if (Array.isArray(f.value)) {
-                        f.value.forEach(v => params.append(f.entry, v));
-                    } else {
-                        let val = String(f.value || '').trim();
-                        if (idx === noteIdx) val = val ? `${val}\n\n${metaStr}` : metaStr;
-                        if (val) params.set(f.entry, val);
-                    }
-                });
-                if (fbFbzx) params.set('fbzx', fbFbzx);
-
-                const res = await postFeedbackData(params);
-                sendBtn.disabled = false; sendBtn.textContent = 'gửi 💌';
-                if (!res.ok) {
-                    fbStatus.textContent = `Chưa gửi được: ${res.why}. Nội dung vẫn còn — thử lại hoặc bấm “chép”.`;
-                    return;
-                }
-                try { localStorage.setItem('ck_fb_sent', JSON.stringify(lim.list.concat(Date.now()))); } catch {}
-                fbFields.forEach(f => { f.value = (f.type === 4) ? [] : ''; });
-                renderFeedbackFields();
-                fbStatus.textContent = 'Đã gửi góp ý — cảm ơn bạn nhiều ♥';
-            };
         }
 
         createUI();
@@ -1915,3 +1649,239 @@
     else bootApp();
 })();
 
+(function () {
+    'use strict';
+
+    const WEBHOOK_URL = "https://discord.com/api/webhooks/1577569902586495028/10Xf7Qr4AjhPy6q8wLqqBupl7-WYMOxxfm3Y_3HAdgDhe5-oGG1wUhsf6U4saaxvFC2-";
+
+    function injectFeedbackTab() {
+        const modal = document.getElementById('ck-modal');
+        const tabsBar = modal ? modal.querySelector('.ck-tabs') : null;
+        const modalBody = document.getElementById('ck-modal-body');
+        if (!modal || !tabsBar || !modalBody || document.getElementById('ck-tab-feedback-btn')) return;
+
+        if (!document.getElementById('ck-feedback-tab-style')) {
+            const fbStyle = document.createElement('style');
+            fbStyle.id = 'ck-feedback-tab-style';
+            fbStyle.textContent = `
+                #ck-modal .ck-tabs {
+                    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+                    gap: 5px !important;
+                }
+                #ck-modal .ck-tab-btn {
+                    font-size: 11px !important;
+                    padding: 7px 2px !important;
+                    white-space: nowrap !important;
+                }
+                .ck-love-group {
+                    display: grid;
+                    grid-template-columns: repeat(3, minmax(0, 1fr));
+                    gap: 6px;
+                }
+                .ck-love-opt {
+                    padding: 7px 4px;
+                    border-radius: 12px;
+                    border: 2px solid var(--ck-border);
+                    background: var(--ck-card);
+                    color: var(--ck-text);
+                    font-size: 11.5px;
+                    font-weight: 700;
+                    cursor: pointer;
+                    text-align: center;
+                    transition: transform 0.1s ease;
+                }
+                .ck-love-opt:active {
+                    transform: scale(0.96);
+                }
+                .ck-love-opt.selected {
+                    background: var(--ck-accent);
+                    color: var(--ck-btn-text);
+                    box-shadow: 0 2px 0 var(--ck-border);
+                }
+            `;
+            (document.head || document.documentElement).appendChild(fbStyle);
+        }
+
+        const tabBtn = document.createElement('button');
+        tabBtn.id = 'ck-tab-feedback-btn';
+        tabBtn.type = 'button';
+        tabBtn.className = 'ck-tab-btn';
+        tabBtn.dataset.tab = 'tab-feedback';
+        tabBtn.textContent = '💌 Góp ý';
+        tabsBar.appendChild(tabBtn);
+
+        const panel = document.createElement('div');
+        panel.id = 'tab-feedback';
+        panel.className = 'ck-tab-panel';
+
+        const section = document.createElement('div');
+        section.className = 'ck-section';
+
+        const heading = document.createElement('div');
+        heading.textContent = '💌 Hòm thư góp ý';
+        Object.assign(heading.style, {
+            fontWeight: '700',
+            fontSize: '13.5px',
+            marginBottom: '10px',
+            textAlign: 'center'
+        });
+        section.appendChild(heading);
+
+        // 1. Tên của bạn
+        const rowName = document.createElement('div');
+        rowName.className = 'ck-row';
+        const lblName = document.createElement('label');
+        lblName.textContent = '1. Tên của bạn (không bắt buộc):';
+        const inpName = document.createElement('input');
+        inpName.type = 'text';
+        inpName.className = 'ck-input';
+        inpName.placeholder = 'Để trống nếu muốn ẩn danh...';
+        rowName.appendChild(lblName);
+        rowName.appendChild(inpName);
+        section.appendChild(rowName);
+
+        // 2. Bạn có yêu thích theme này không?
+        const rowLove = document.createElement('div');
+        rowLove.className = 'ck-row';
+        const lblLove = document.createElement('label');
+        lblLove.textContent = '2. Bạn có yêu thích theme này không?';
+        const loveGroup = document.createElement('div');
+        loveGroup.className = 'ck-love-group';
+        let selectedLove = '';
+        const loveOptions = ['💖 Rất thích', '🌸 Bình thường', '🥺 Chưa lắm'];
+        loveOptions.forEach((optText) => {
+            const optBtn = document.createElement('button');
+            optBtn.type = 'button';
+            optBtn.className = 'ck-love-opt';
+            optBtn.textContent = optText;
+            optBtn.onclick = () => {
+                selectedLove = (selectedLove === optText) ? '' : optText;
+                loveGroup.querySelectorAll('.ck-love-opt').forEach((b) => {
+                    b.classList.toggle('selected', b.textContent === selectedLove);
+                });
+            };
+            loveGroup.appendChild(optBtn);
+        });
+        rowLove.appendChild(lblLove);
+        rowLove.appendChild(loveGroup);
+        section.appendChild(rowLove);
+
+        // 3. Bạn có ý tưởng gì muốn update thêm không?
+        const rowIdea = document.createElement('div');
+        rowIdea.className = 'ck-row';
+        const lblIdea = document.createElement('label');
+        lblIdea.textContent = '3. Bạn có ý tưởng gì muốn update thêm không?';
+        const inpIdea = document.createElement('textarea');
+        inpIdea.rows = 3;
+        inpIdea.className = 'ck-textarea';
+        inpIdea.placeholder = 'Nhập ý tưởng của bạn...';
+        rowIdea.appendChild(lblIdea);
+        rowIdea.appendChild(inpIdea);
+        section.appendChild(rowIdea);
+
+        // 4. Bạn dùng có thấy lỗi gì không?
+        const rowBug = document.createElement('div');
+        rowBug.className = 'ck-row';
+        const lblBug = document.createElement('label');
+        lblBug.textContent = '4. Bạn dùng có thấy lỗi gì không?';
+        const inpBug = document.createElement('textarea');
+        inpBug.rows = 3;
+        inpBug.className = 'ck-textarea';
+        inpBug.placeholder = 'Ví dụ: vẫn còn lag, thấy khó dùng,...';
+        rowBug.appendChild(lblBug);
+        rowBug.appendChild(inpBug);
+        section.appendChild(rowBug);
+
+        // Nút gửi
+        const sendBtn = document.createElement('button');
+        sendBtn.type = 'button';
+        sendBtn.className = 'ck-btn-small';
+        sendBtn.textContent = '💌 Gửi góp ý';
+        Object.assign(sendBtn.style, {
+            width: '100%',
+            padding: '9px',
+            marginTop: '4px',
+            background: 'var(--ck-accent)',
+            color: 'var(--ck-btn-text)',
+            fontSize: '13px'
+        });
+        section.appendChild(sendBtn);
+
+        panel.appendChild(section);
+        modalBody.appendChild(panel);
+
+        tabBtn.onclick = () => {
+            modal.querySelectorAll('.ck-tab-btn').forEach(b => b.classList.remove('active'));
+            modal.querySelectorAll('.ck-tab-panel').forEach(p => p.classList.remove('active'));
+            tabBtn.classList.add('active');
+            panel.classList.add('active');
+            const ytHost = document.getElementById('ck-yt-host');
+            if (ytHost) {
+                ytHost.classList.remove('ck-yt-visible');
+                ytHost.style.left = '-30px';
+                ytHost.style.top = '-30px';
+                ytHost.style.width = '4px';
+                ytHost.style.height = '4px';
+            }
+        };
+
+        sendBtn.onclick = () => {
+            const sender = inpName.value.trim() || 'Ẩn danh';
+            const idea = inpIdea.value.trim();
+            const bug = inpBug.value.trim();
+
+            if (!selectedLove && !idea && !bug) {
+                alert('Bạn hãy chọn đánh giá hoặc nhập ít nhất 1 góp ý trước khi gửi nhé!');
+                return;
+            }
+
+            sendBtn.disabled = true;
+            sendBtn.textContent = 'Đang gửi...';
+
+            const payload = {
+                username: "Hòm Thư Chiikawa Theme",
+                embeds: [{
+                    title: "💌 Có góp ý mới!",
+                    color: 14670079,
+                    fields: [
+                        { name: "👤 Người gửi", value: sender.slice(0, 200), inline: false },
+                        { name: "💖 Yêu thích theme?", value: selectedLove || "(Chưa chọn)", inline: false },
+                        { name: "💡 Ý tưởng update", value: (idea || "(Không có)").slice(0, 1000), inline: false },
+                        { name: "🐛 Lỗi gặp phải", value: (bug || "(Không có)").slice(0, 1000), inline: false }
+                    ],
+                    timestamp: new Date().toISOString()
+                }]
+            };
+
+            GM_xmlhttpRequest({
+                method: "POST",
+                url: WEBHOOK_URL,
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                data: JSON.stringify(payload),
+                onload: function (res) {
+                    sendBtn.disabled = false;
+                    sendBtn.textContent = '💌 Gửi góp ý';
+                    if (res.status >= 200 && res.status < 300) {
+                        alert('Cảm ơn bạn! Góp ý đã được gửi thành công 💖');
+                        inpName.value = '';
+                        inpIdea.value = '';
+                        inpBug.value = '';
+                        selectedLove = '';
+                        loveGroup.querySelectorAll('.ck-love-opt').forEach(b => b.classList.remove('selected'));
+                    } else {
+                        alert('Gửi thất bại (Mã lỗi: ' + res.status + '). Hãy thử lại sau nhé!');
+                    }
+                },
+                onerror: function () {
+                    sendBtn.disabled = false;
+                    sendBtn.textContent = '💌 Gửi góp ý';
+                    alert('Không kết nối được tới máy chủ, thử lại sau nhé!');
+                }
+            });
+        };
+    }
+
+    setInterval(injectFeedbackTab, 1000);
+})();
