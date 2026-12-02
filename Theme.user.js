@@ -2,16 +2,20 @@
 // @name         Chiikawa Theme v2
 // @author       Lang Suong
 // @namespace    http://aistudio.google.com/
-// @version      4.1
+// @version      4.0.1
 // @description  Chiikawa Theme + Siêu mượt chống lag
 // @match        https://aistudio.google.com/*
-// @match        https://studio.google.com/*
+// @run-at       document-start
 // @updateURL    https://raw.githubusercontent.com/harukihime/My-theme-ggai/refs/heads/main/Theme.user.js
 // @downloadURL  https://raw.githubusercontent.com/harukihime/My-theme-ggai/refs/heads/main/Theme.user.js
+// @noframes
+// @grant        GM_getValue
+// @grant        GM_setValue
+// @grant        GM_deleteValue
+// @grant        GM_addStyle
 // @grant        GM_xmlhttpRequest
 // @grant        unsafeWindow
 // @connect      docs.google.com
-// @run-at       document-start
 // ==/UserScript==
 
 (function () {
