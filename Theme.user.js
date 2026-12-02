@@ -2,7 +2,7 @@
 // @name         Chiikawa Theme v2
 // @author        Lang Suong
 // @namespace    http://aistudio.google.com/
-// @version      4.0.1
+// @version      4.0
 // @description  Chiikawa Theme + Siêu mượt chống lag
 // @match        https://aistudio.google.com/*
 // @match        https://studio.google.com/*
@@ -1718,7 +1718,7 @@
         section.className = 'ck-section';
 
         const heading = document.createElement('div');
-        heading.textContent = '💌 Hòm thư góp ý';
+        heading.textContent = '💌 Hộp thư góp ý';
         Object.assign(heading.style, {
             fontWeight: '700',
             fontSize: '13.5px',
