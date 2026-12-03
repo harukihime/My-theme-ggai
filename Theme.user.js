@@ -1,5 +1,5 @@
 // ==UserScript==
-// @name         Chiikawa Theme v11
+// @name         Chiikawa Theme 
 // @author        Lang Suong
 // @namespace    http://aistudio.google.com/
 // @version      4.0.3
