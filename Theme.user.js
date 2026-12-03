@@ -1,8 +1,8 @@
 // ==UserScript==
-// @name         Chiikawa Theme 
+// @name         Chiikawa Theme
 // @author        Lang Suong
 // @namespace    http://aistudio.google.com/
-// @version      4.0.3
+// @version      4.0.4
 // @description  Chiikawa Theme + Siêu mượt chống lag
 // @match        https://aistudio.google.com/*
 // @match        https://studio.google.com/*
@@ -1159,9 +1159,7 @@ function isNonPromptPath() {
                     parentBox.style.setProperty('position', 'relative', 'important');
                     parentBox.style.setProperty('top', 'auto', 'important');
                 }
-                parentBox.style.setProperty('display', 'flex', 'important');
-                parentBox.style.setProperty('flex-direction', 'column', 'important');
-                parentBox.style.setProperty('overflow', 'visible', 'important');
+                parentBox.classList.add('ck-actions-parent-col');
             }
         }
         function replaceReloadStarIcons(targetTurns) {
@@ -1227,8 +1225,15 @@ function isNonPromptPath() {
                                 else if (turnViewportObserver) turnViewportObserver.observe(card);
                                 else scheduleStaggeredTurnBody(card);
                             }
-                        } else if (!card.classList.contains('ck-collapsed')) {
-                            card.classList.add('ck-collapsed');
+                        } else {
+                            if (!card.classList.contains('ck-collapsed')) {
+                                card.classList.add('ck-collapsed');
+                            }
+                            Array.from(card.children).forEach((ch) => {
+                                if (!ch.matches('.ck-chat-header, .ck-collapse-bar, .ck-note-deco-l, .ck-note-deco-r') && ch.style && ch.style.display) {
+                                    ch.style.removeProperty('display');
+                                }
+                            });
                         }
                     }
                 }
@@ -1532,7 +1537,7 @@ function isNonPromptPath() {
                 checkOverlayOpen();
                 if (isHistoryPage() || document.querySelector('.cdk-overlay-pane, [role="dialog"], .mat-drawer-opened')) { decorateHistoryCards(); tintWhiteContainers(); }
             }, 50);
-        });
+       });
 
 function createUI() {
             if (document.getElementById('ck-circle-bubble')) return;
@@ -1913,9 +1918,14 @@ function createUI() {
             const fbStyle = document.createElement('style');
             fbStyle.id = 'ck-feedback-tab-style';
             fbStyle.textContent = `
-                html body ms-chat-turn.ck-note-card .chat-turn-container {
+                html body ms-chat-turn.ck-note-card:not(.ck-collapsed) .chat-turn-container,
+                html body ms-chat-turn.ck-note-card:not(.ck-collapsed) .ck-actions-parent-col {
                     display: flex !important;
                     flex-direction: column !important;
+                    overflow: visible !important;
+                }
+                html body ms-chat-turn.ck-note-card.ck-collapsed > *:not(.ck-chat-header):not(.ck-collapse-bar):not(.ck-note-deco-l):not(.ck-note-deco-r) {
+                    display: none !important;
                 }
                 html body ms-chat-turn.ck-note-card .turn-content,
                 html body ms-chat-turn.ck-note-card .user-prompt-container {
@@ -2094,6 +2104,16 @@ function createUI() {
 
     function guardVisibleTurnsNonSticky() {
         if (document.body && document.body.classList.contains('ck-typing')) return;
+        const collapsedCards = document.querySelectorAll('ms-chat-turn.ck-note-card.ck-collapsed');
+        for (let k = 0; k < collapsedCards.length; k++) {
+            const c = collapsedCards[k];
+            for (let m = 0; m < c.children.length; m++) {
+                const ch = c.children[m];
+                if (!ch.matches('.ck-chat-header, .ck-collapse-bar, .ck-note-deco-l, .ck-note-deco-r') && ch.style && ch.style.display) {
+                    ch.style.removeProperty('display');
+                }
+            }
+        }
         const cards = document.querySelectorAll('ms-chat-turn.ck-note-card:not(.ck-collapsed):not(.ck-ultra-hidden)');
         for (let i = 0; i < cards.length; i++) {
             const turn = cards[i];
@@ -2119,10 +2139,7 @@ function createUI() {
                     stickyTarget.classList.add('ck-actions-sticky-bar');
                 }
                 if (stickyTarget.parentElement && stickyTarget.parentElement !== turn) {
-                    const parentBox = stickyTarget.parentElement;
-                    parentBox.style.setProperty('display', 'flex', 'important');
-                    parentBox.style.setProperty('flex-direction', 'column', 'important');
-                    parentBox.style.setProperty('overflow', 'visible', 'important');
+                    stickyTarget.parentElement.classList.add('ck-actions-parent-col');
                 }
                 break;
             }
