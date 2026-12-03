@@ -1,8 +1,8 @@
 // ==UserScript==
-// @name         Chiikawa Theme v2
+// @name         Chiikawa Theme v11
 // @author        Lang Suong
 // @namespace    http://aistudio.google.com/
-// @version      4.0.2
+// @version      4.0.3
 // @description  Chiikawa Theme + Siêu mượt chống lag
 // @match        https://aistudio.google.com/*
 // @match        https://studio.google.com/*
@@ -96,20 +96,25 @@
 
     function startDinoLoader() {
         if (document.getElementById('ck-dino-loader')) return;
-        const cfg = getConfig(), pal = getPalette(cfg), dF = pal.isDark ? '#B8B9C4' : '#8A8D96', gC = pal.border;
-        const rc = (x, y, w, h, f) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"/>`;
-        const bodyRects = rc(17,1,8,2,dF)+rc(15,3,12,1.2,dF)+rc(16,4,10,4.5,dF)+rc(26,5,1.2,3.2,dF)+rc(19,9.2,6,1.3,dF)+rc(13,5,3,1,'#18181C')+rc(16,5,4.5,3,'#18181C')+rc(20.5,5.5,1,1,'#18181C')+rc(21.5,5,4.5,3,'#18181C')+rc(17,5.7,1,1,'#FFF')+rc(18,6.7,1,1,'#FFF')+rc(22.5,5.7,1,1,'#FFF')+rc(23.5,6.7,1,1,'#FFF')+rc(15,8.5,4,4,dF)+rc(10,11.5,9,7,dF)+rc(11,18.5,6.5,1.6,dF)+rc(8,13.5,2,4.5,dF)+rc(6,11.5,2,4.5,dF)+rc(4.5,9.5,1.5,4,dF)+rc(19,13,2.5,1.3,dF)+rc(20.5,14.3,1,1.2,dF);
-        const legsA = rc(11,20,2,4.5,dF)+rc(11,24.5,3.2,1.3,dF)+rc(15.5,20,2,2.2,dF)+rc(15.5,22.2,3,1.2,dF);
-        const legsB = rc(11,20,2,2.2,dF)+rc(11,22.2,3,1.2,dF)+rc(15.5,20,2,4.5,dF)+rc(15.5,24.5,3.2,1.3,dF);
-        const caro2 = `color-mix(in srgb, ${pal.border} 52%, ${pal.card})`;
+        const cfg = getConfig(), pal = getPalette(cfg);
+        const mixHex = (h1, h2, w) => { const [r1,g1,b1] = hexToRgb(h1), [r2,g2,b2] = hexToRgb(h2); return `rgb(${Math.round(r1*(1-w)+r2*w)},${Math.round(g1*(1-w)+g2*w)},${Math.round(b1*(1-w)+b2*w)})`; };
+        const stripe2 = pal.isDark ? mixHex(pal.border, pal.card, 0.35) : mixHex(pal.accent, '#FFFFFF', 0.58);
+        const kHead = pal.accent;
+        const kGem = pal.isDark ? pal.border : mixHex(pal.border, pal.accent, 0.28);
+        const kGemShine = pal.isDark ? mixHex(pal.border, '#FFFFFF', 0.45) : mixHex(pal.accent, '#FFFFFF', 0.45);
+        const kWing = pal.isDark ? mixHex(pal.text, pal.card, 0.12) : pal.card;
+        const kLine = pal.isDark ? mixHex(pal.border, '#000000', 0.45) : mixHex(pal.text, pal.border, 0.35);
+        const kGlow = pal.isDark ? `drop-shadow(0 0 4px ${pal.border})` : `drop-shadow(0 2px 5px rgba(0,0,0,0.12))`;
+        const sakuraKeySvg = `<svg class="ck-sakura-key-svg" viewBox="0 0 100 100"><g transform="translate(-2,-4)"><path d="M30 34 C38 24, 53 24, 60 31 L56 62 C52 63, 49 63, 48 63 L49.5 69 L54 69 L54 73 L49 72.5 L48.5 75.5 L53 75.5 L53 79.5 L48 79 L47.5 82 C46.5 84.5, 41 84, 40 80.5 L41.5 63.5 C37 62.5, 33 59, 31 55 Z" fill="${kHead}" stroke="${kLine}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M31 33 C21 36, 14 43, 15 50 C16 56, 25 58, 34 56 C37 47, 36 39, 31 33 Z" fill="${kGem}" stroke="${kLine}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 48 C20.5 41.5, 25 37.5, 29 36.5" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/><circle cx="31.5" cy="40" r="1.4" fill="#FFFFFF"/><path d="M42 42 C49 32, 62 31, 70 34 C78 32, 87 33, 89 39 C89.5 43, 84 44.5, 76 44.5 C83 45.5, 84 51, 80 52.5 C76 53.5, 70 52.5, 70 52.5 C76 54, 77 59.5, 72 60.5 C67 61, 63 59.5, 63 59.5 C67 61.5, 66 65, 60 65 C51 65.5, 42 61, 39 53 C37.5 48, 39 44, 42 42 Z" fill="${kWing}" stroke="${kLine}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M71 44.5 L80 44.5 M68 52.5 L77 52.5 M63 59.5 L70 60" fill="none" stroke="${kLine}" stroke-width="2.2" stroke-linecap="round"/><circle cx="52" cy="49" r="13.5" fill="${kWing}" stroke="${kLine}" stroke-width="2.4"/><circle cx="52" cy="49" r="10.2" fill="${kGem}" stroke="${kLine}" stroke-width="1.8"/><path d="M45 53.5 A7.5 7.5 0 0 0 58 53" fill="none" stroke="${kGemShine}" stroke-width="2.4" stroke-linecap="round"/><circle cx="47.5" cy="44" r="2.8" fill="#FFFFFF"/><circle cx="45.2" cy="48.5" r="1.3" fill="#FFFFFF"/></g></svg>`;
+        const sakuraHeadSvg = `<svg class="ck-sakura-head-svg" viewBox="0 0 100 100"><g transform="translate(2,3)"><path d="M40 23 C35 12, 41 4, 50 7 C45 10, 44 16, 46 21 Z" fill="#A3684B" stroke="#6A1D1D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M25 35 C15 40, 11 56, 14 68 C17 75, 24 77, 29 76 C27 69, 27 59, 29 51 L28 73 C32 76, 37 77, 42 76 L62 76 C62 80, 56 84, 51 86 C62 86, 73 80, 77 70 C83 70, 87 64, 86 57 C88 51, 86 44, 80 40 C77 26, 62 19, 46 20 C34 21, 27 27, 25 35 Z" fill="#A3684B" stroke="#6A1D1D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M72 34 C83 34, 89 43, 85 52 C87 58, 84 65, 77 68" fill="#A3684B" stroke="#6A1D1D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23.5" cy="34.5" r="3.8" fill="#E94E46" stroke="#6A1D1D" stroke-width="2.4"/><path d="M27 45 C25 56, 25 66, 29 72 C34 77, 43 79, 51 78 C59 78, 65 75, 68 69 C71 62, 71 52, 68 44 Z" fill="#FFE4D8" stroke="#6A1D1D" stroke-width="2.8" stroke-linejoin="round"/><path d="M68 58 C73 57, 74 66, 67 68" fill="#FFE4D8" stroke="#6A1D1D" stroke-width="2.6" stroke-linecap="round"/><path d="M68 62 Q70 63 68.5 65" fill="none" stroke="#6A1D1D" stroke-width="1.8" stroke-linecap="round"/><path d="M24 47 C27 37, 34 30, 42 28 C38 34, 36 41, 36 46 C40 40, 44 34, 49 32 C47 38, 47 44, 48 48 C51 42, 55 36, 59 33 C59 40, 62 47, 66 53 C65 46, 66 39, 69 34 C73 41, 74 51, 73 59" fill="#A3684B" stroke="#6A1D1D" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M35 28 Q41 24 47 26" fill="none" stroke="#6A1D1D" stroke-width="2.2" stroke-linecap="round"/><circle cx="24" cy="40" r="1.4" fill="#F2C8AC"/><circle cx="77" cy="48" r="1.4" fill="#F2C8AC"/><circle cx="69" cy="35" r="4.1" fill="#E94E46" stroke="#6A1D1D" stroke-width="2.4"/><circle cx="75.5" cy="36.5" r="4.1" fill="#E94E46" stroke="#6A1D1D" stroke-width="2.4"/><circle cx="68" cy="33.8" r="1.1" fill="#FFD3D0"/><circle cx="74.5" cy="35.3" r="1.1" fill="#FFD3D0"/><path d="M31.5 49 Q34.5 46.8 37.5 49" fill="none" stroke="#6A1D1D" stroke-width="2.2" stroke-linecap="round"/><path d="M53.5 49 Q56.5 46.8 59.5 49" fill="none" stroke="#6A1D1D" stroke-width="2.2" stroke-linecap="round"/><circle cx="34.5" cy="56.5" r="3" fill="#6A1D1D"/><path d="M32 54.5 L29.5 53" stroke="#6A1D1D" stroke-width="2.2" stroke-linecap="round"/><circle cx="56.5" cy="56.5" r="3" fill="#6A1D1D"/><path d="M59 54.5 L61.5 53" stroke="#6A1D1D" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="29.5" cy="63" rx="4.2" ry="2.3" fill="#F48F94"/><ellipse cx="61.5" cy="63" rx="4.2" ry="2.3" fill="#F48F94"/><path d="M42.8 62.2 Q45.5 65.8 48.2 62.2" fill="none" stroke="#6A1D1D" stroke-width="2.5" stroke-linecap="round"/></g></svg>`;
 
         const loaderStyle = document.createElement('style');
         loaderStyle.id = 'ck-dino-loader-style';
-        loaderStyle.textContent = `#ck-dino-loader{position:fixed;inset:0;z-index:2147483647;background:${pal.bg};color:${pal.text};font-family:${cfg.font};display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .28s ease;user-select:none;will-change:opacity}#ck-dino-loader.ck-loader-done{opacity:0;pointer-events:none}.ck-dino-stage{position:relative;width:236px;display:flex;flex-direction:column;align-items:center}.ck-dino-track{position:relative;width:210px;height:66px}.ck-dino-runner{position:absolute;left:0;bottom:0;width:74px;height:60px;will-change:transform}.ck-dino-bob{position:relative;width:74px;height:60px;will-change:transform;animation:ck-dino-bob .26s ease-in-out infinite}.ck-dino-frame{position:absolute;inset:0;width:74px;height:60px;display:block;will-change:opacity}.ck-dino-f1{animation:ck-f1 .22s steps(1) infinite}.ck-dino-f2{animation:ck-f2 .22s steps(1) infinite}@keyframes ck-dino-bob{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-3px,0)}}@keyframes ck-f1{0%,49%{opacity:1}50%,100%{opacity:0}}@keyframes ck-f2{0%,49%{opacity:0}50%,100%{opacity:1}}.ck-dino-ground{width:220px;height:3px;background:${gC};border-radius:999px;margin-top:-2px;position:relative;overflow:hidden}.ck-dino-pebbles-wrap{width:220px;height:10px;overflow:hidden;position:relative}.ck-dino-pebbles{width:360px;height:10px;background-image:radial-gradient(${gC} 1.4px,transparent 1.5px),radial-gradient(${gC} 1.2px,transparent 1.3px);background-size:46px 10px,92px 10px;background-position:0 2px,22px 6px;will-change:transform;animation:ck-pebbles-run 1.15s linear infinite;opacity:.75}@keyframes ck-pebbles-run{from{transform:translate3d(0,0,0)}to{transform:translate3d(-92px,0,0)}}.ck-dino-bar-wrap{position:relative;width:196px;height:13px;border-radius:999px;background:${pal.card};border:2px solid ${pal.border};overflow:hidden;margin-top:10px}.ck-dino-bar-fill{position:absolute;inset:0;overflow:hidden;clip-path:inset(0 100% 0 0);will-change:clip-path}.ck-dino-caro{position:absolute;top:0;left:0;width:calc(100% + 24px);height:100%;background-color:${pal.accent};background-image:repeating-conic-gradient(${pal.accent} 0% 25%,${caro2} 0% 50%);background-size:12px 12px;will-change:transform;animation:ck-caro-run .45s linear infinite}@keyframes ck-caro-run{from{transform:translate3d(0,0,0)}to{transform:translate3d(-12px,0,0)}}.ck-dino-pct{margin-top:8px;font-size:13px;font-weight:700;letter-spacing:.04em;color:${pal.text};font-variant-numeric:tabular-nums}`;
+        loaderStyle.textContent = `#ck-dino-loader{position:fixed;inset:0;z-index:2147483647;background:${pal.bg};color:${pal.text};font-family:${cfg.font};display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .28s ease;user-select:none;will-change:opacity}#ck-dino-loader.ck-loader-done{opacity:0;pointer-events:none}.ck-dino-stage{position:relative;width:236px;display:flex;flex-direction:column;align-items:center}.ck-dino-track{position:relative;width:92px;height:92px;display:flex;align-items:center;justify-content:center;margin-bottom:14px}.ck-sakura-spinner{width:86px;height:86px;display:flex;align-items:center;justify-content:center;transform-origin:center center;will-change:transform;animation:ck-sakura-spin 1.5s linear infinite;filter:${kGlow}}.ck-sakura-key-svg{width:86px;height:86px;display:block}@keyframes ck-sakura-spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}.ck-bar-stage{position:relative;width:210px;height:16px;margin-top:4px}#ck-dino-runner{position:absolute;left:0;top:-14px;width:40px;height:40px;z-index:3;pointer-events:none;will-change:transform}.ck-sakura-bob{width:40px;height:40px;transform-origin:center bottom;animation:ck-sakura-bob .55s ease-in-out infinite;filter:drop-shadow(0 1px 0 #FFF) drop-shadow(0 -1px 0 #FFF) drop-shadow(1px 0 0 #FFF) drop-shadow(-1px 0 0 #FFF)}.ck-sakura-head-svg{width:40px;height:40px;display:block}@keyframes ck-sakura-bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-3px) rotate(3deg)}}.ck-dino-bar-wrap{position:relative;width:210px;height:16px;border-radius:999px;background:${pal.card};border:2px solid ${pal.border};overflow:hidden;z-index:1}.ck-dino-bar-fill{position:absolute;inset:0;overflow:hidden;clip-path:inset(0 100% 0 0);will-change:clip-path}.ck-dino-caro{position:absolute;top:0;left:-24px;width:calc(100% + 48px);height:100%;background-color:${pal.accent};background-image:repeating-linear-gradient(-45deg,${pal.accent} 0px,${pal.accent} 8px,${stripe2} 8px,${stripe2} 16px);will-change:transform;animation:ck-caro-run .55s linear infinite}@keyframes ck-caro-run{from{transform:translate3d(0,0,0)}to{transform:translate3d(22.627px,0,0)}}.ck-dino-pct{margin-top:10px;font-size:13px;font-weight:700;letter-spacing:.04em;color:${pal.text};font-variant-numeric:tabular-nums}`;
         document.documentElement.appendChild(loaderStyle);
         const loader = document.createElement('div');
         loader.id = 'ck-dino-loader';
-        loader.innerHTML = `<div class="ck-dino-stage"><div class="ck-dino-track"><div class="ck-dino-runner" id="ck-dino-runner"><div class="ck-dino-bob"><svg class="ck-dino-frame ck-dino-f1" viewBox="0 0 36 28" shape-rendering="crispEdges">${bodyRects + legsA}</svg><svg class="ck-dino-frame ck-dino-f2" viewBox="0 0 36 28" shape-rendering="crispEdges">${bodyRects + legsB}</svg></div></div></div><div class="ck-dino-ground"></div><div class="ck-dino-pebbles-wrap"><div class="ck-dino-pebbles"></div></div><div class="ck-dino-bar-wrap"><div class="ck-dino-bar-fill" id="ck-dino-bar-fill"><div class="ck-dino-caro"></div></div></div><div class="ck-dino-pct" id="ck-dino-pct">0%</div></div>`;
+        loader.innerHTML = `<div class="ck-dino-stage"><div class="ck-dino-track"><div class="ck-sakura-spinner">${sakuraKeySvg}</div></div><div class="ck-bar-stage"><div id="ck-dino-runner"><div class="ck-sakura-bob">${sakuraHeadSvg}</div></div><div class="ck-dino-bar-wrap"><div class="ck-dino-bar-fill" id="ck-dino-bar-fill"><div class="ck-dino-caro"></div></div></div></div><div class="ck-dino-pct" id="ck-dino-pct">0%</div></div>`;
         document.documentElement.appendChild(loader);
 
         let pct = 0, lastIntPct = -1, finishing = false, noSpinnerSince = 0, lastCheckTs = 0, lastFrameTs = performance.now();
@@ -153,7 +158,7 @@
             }
             const frac = pct / 100;
             if (barEl) barEl.style.clipPath = `inset(0 ${(100 - pct).toFixed(2)}% 0 0)`;
-            if (runnerEl) runnerEl.style.transform = `translate3d(${(frac * 136).toFixed(2)}px,0,0)`;
+            if (runnerEl) runnerEl.style.transform = `translate3d(${(frac * 170).toFixed(2)}px,0,0)`;
             const intPct = Math.round(pct);
             if (pctEl && intPct !== lastIntPct) { lastIntPct = intPct; pctEl.textContent = intPct + '%'; }
             if (finishing && intPct >= 100) {
@@ -214,7 +219,7 @@
         const COOKIE_SVG = `<svg viewBox="0 0 60 60" width="48" height="48"><circle cx="30" cy="30" r="23" fill="#FFFFFF" stroke="#9591B8" stroke-width="3"/><circle cx="30" cy="30" r="18" fill="#F6E5A7" stroke="#5A4A60" stroke-width="2.2"/><path d="M22 23 Q30 19 38 24 M20 31 Q30 27 40 32 M23 38 Q30 35 37 39" fill="none" stroke="#8C6A4A" stroke-width="2" stroke-linecap="round"/><path d="M26 20 Q28 30 25 40 M35 21 Q33 31 36 39" fill="none" stroke="#8C6A4A" stroke-width="2" stroke-linecap="round"/></svg>`;
         const STAR_DECO_SVG = `<svg viewBox="0 0 60 60" width="48" height="48"><path d="M26.5 13 Q30 5 33.5 13 Q37 21 46 22 Q55 23 48.5 29 Q42 35 44 44 Q46 53 38 48.5 Q30 44 22 48.5 Q14 53 16 44 Q18 35 11.5 29 Q5 23 14 22 Q23 21 26.5 13 Z" fill="#FFFFFF" stroke="#C4A76C" stroke-width="5.5" stroke-linejoin="round"/><path d="M26.5 13 Q30 5 33.5 13 Q37 21 46 22 Q55 23 48.5 29 Q42 35 44 44 Q46 53 38 48.5 Q30 44 22 48.5 Q14 53 16 44 Q18 35 11.5 29 Q5 23 14 22 Q23 21 26.5 13 Z" fill="#E6EE8A" stroke="#6B5A3E" stroke-width="2.2" stroke-linejoin="round"/><circle cx="25.5" cy="29.5" r="1.8" fill="#5C4C31"/><circle cx="34.5" cy="29.5" r="1.8" fill="#5C4C31"/></svg>`;
         const ACORN_SVG = `<svg viewBox="0 0 60 60" width="48" height="48"><g transform="rotate(-12 30 30)"><path d="M29 10 L31 10 L31 15 C40 16, 46 21, 46 27 C46 37, 40 47, 30 49 C20 47, 14 37, 14 27 C14 21, 20 16, 29 15 Z" fill="#FFFFFF" stroke="#C4A76C" stroke-width="5.5" stroke-linejoin="round"/><path d="M16 27 C16 37, 22 46, 30 48 C38 46, 44 37, 44 27 Z" fill="#B57B54" stroke="#5A4235" stroke-width="2.2"/><path d="M13 27 C13 19, 20 15, 30 15 C40 15, 47 19, 47 27 Z" fill="#8C593B" stroke="#5A4235" stroke-width="2.2" stroke-linejoin="round"/><path d="M29 15 L29 10 L32 10 L32 15" fill="#8C593B" stroke="#5A4235" stroke-width="2" stroke-linecap="round"/><path d="M19 20 Q23 23 27 20 M28 19 Q32 22 36 19 M37 21 Q40 24 43 21" fill="none" stroke="#5A4235" stroke-width="1.5" stroke-linecap="round"/><path d="M18 32 C10 31, 8 38, 15 41 C20 42, 22 36, 18 32 Z" fill="#8CC474" stroke="#4D6E3E" stroke-width="2"/></g></svg>`;
-        const FISH_SVG = `<svg viewBox="0 0 60 60" width="48" height="48"><g transform="rotate(-12 30 30)"><path d="M10 30 C16 17, 31 16, 40 24 L49 17 L47 30 L49 43 L40 36 C31 44, 16 43, 10 30 Z" fill="#FFFFFF" stroke="#7EA8C9" stroke-width="6" stroke-linejoin="round"/><path d="M10 30 C16 17, 31 16, 40 24 L49 17 L47 30 L49 43 L40 36 C31 44, 16 43, 10 30 Z" fill="#9ED3EE" stroke="#3F566D" stroke-width="2.2" stroke-linejoin="round"/><path d="M22 23 Q25 30 22 37" fill="none" stroke="#3F566D" stroke-width="2" stroke-linecap="round"/><circle cx="17" cy="27.5" r="1.7" fill="#3F566D"/></g></svg>`;
+        const FISH_SVG = `<svg viewBox="0 0 60 60" width="48" height="48"><g><path d="M43 32 C45 25 49 21 51.5 23 C53.5 25 50.5 31 46.5 35 Z" fill="#FFFFFF" stroke="var(--ck-border)" stroke-width="6.5" stroke-linejoin="round"/><path d="M9 35 C11.5 25 14 14 17.5 14 C20 14 22 17.5 23.5 19 Q24.5 19.5 25.5 19 C27 17.5 29 14 31.5 14 C35 14 37.5 25 37.5 25 C40 25.5 44 27 44 27 C48.5 28 50 35 48.5 42 C48 45 45.5 47 42.5 46.5 C40.5 47.5 38 47.5 36 47 C27 48.5 14 48 10.5 42.5 C8.5 39.5 8.5 37 9 35 Z" fill="#FFFFFF" stroke="var(--ck-border)" stroke-width="6.5" stroke-linejoin="round"/><path d="M43 32 C45 25 49 21 51.5 23 C53.5 25 50.5 31 46.5 35 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round"/><path d="M9 35 C11.5 25 14 14 17.5 14 C20 14 22 17.5 23.5 19 Q24.5 19.5 25.5 19 C27 17.5 29 14 31.5 14 C35 14 37.5 25 37.5 25 C40 25.5 44 27 44 27 C48.5 28 50 35 48.5 42 C48 45 45.5 47 42.5 46.5 C40.5 47.5 38 47.5 36 47 C27 48.5 14 48 10.5 42.5 C8.5 39.5 8.5 37 9 35 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round"/><path d="M43 32 C45 25 49 21 51.5 23 C53.5 25 50.5 31 46.5 35 Z" fill="color-mix(in srgb, var(--ck-border) 55%, var(--ck-accent))" stroke="#231F20" stroke-width="2" stroke-linejoin="round"/><path d="M9 35 C11.5 25 14 14 17.5 14 C20 14 22 17.5 23.5 19 Q24.5 19.5 25.5 19 C27 17.5 29 14 31.5 14 C35 14 37.5 25 37.5 25 C40 25.5 44 27 44 27 C48.5 28 50 35 48.5 42 C48 45 45.5 47 42.5 46.5 C40.5 47.5 38 47.5 36 47 C27 48.5 14 48 10.5 42.5 C8.5 39.5 8.5 37 9 35 Z" fill="#FFFFFF"/><path d="M11.3 26.2 Q18.5 27 24.5 22.8 Q30.5 27 37.7 26.2 L37.5 25 C37.5 25 35 14 31.5 14 C29 14 27 17.5 25.5 19 Q24.5 19.5 23.5 19 C22 17.5 20 14 17.5 14 C14 14 11.5 25 11.3 26.2 Z" fill="color-mix(in srgb, var(--ck-border) 55%, var(--ck-accent))"/><path d="M11.3 26.2 Q18.5 27 24.5 22.8 Q30.5 27 37.7 26.2" fill="none" stroke="#231F20" stroke-width="2" stroke-linecap="round"/><path d="M37.5 25 C39.2 28.5 39.8 31.8 39.5 34.5" fill="none" stroke="#231F20" stroke-width="2" stroke-linecap="round"/><path d="M40.5 26.5 C45.5 27 49.5 33 48.5 42 C48 45 45.5 47 42.5 46.5 C40.5 47.5 38 47.5 36 47 C27 48.5 14 48 10.5 42.5 C8.5 39.5 8.5 37 9 35 C11.5 25 14 14 17.5 14 C20 14 22 17.5 23.5 19 Q24.5 19.5 25.5 19 C27 17.5 29 14 31.5 14 C34.5 14 36.5 21.5 37.5 25" fill="none" stroke="#231F20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M40.5 46 C42 45.2 43.2 45.8 42.8 46.6" fill="none" stroke="#231F20" stroke-width="1.6" stroke-linecap="round"/><path d="M18.2 30.2 L19.8 30.2 M29.2 30.2 L30.8 30.2" stroke="#231F20" stroke-width="1.4" stroke-linecap="round"/><circle cx="19.5" cy="35.5" r="2.7" fill="#231F20"/><ellipse cx="19.2" cy="34.4" rx="1.2" ry="0.9" fill="#FFFFFF"/><path d="M18 36.7 Q19.5 37.6 21 36.7" fill="none" stroke="#FFFFFF" stroke-width="0.7" stroke-linecap="round"/><circle cx="29.5" cy="35.5" r="2.7" fill="#231F20"/><ellipse cx="29.2" cy="34.4" rx="1.2" ry="0.9" fill="#FFFFFF"/><path d="M28 36.7 Q29.5 37.6 31 36.7" fill="none" stroke="#FFFFFF" stroke-width="0.7" stroke-linecap="round"/><ellipse cx="14.2" cy="39.2" rx="3.3" ry="2" fill="color-mix(in srgb, #FFB6C8 60%, var(--ck-accent))"/><path d="M12.3 40.1 L13.1 38.3 M13.8 40.2 L14.6 38.2 M15.3 40.1 L16.1 38.3" stroke="#5A4549" stroke-width="0.95" stroke-linecap="round"/><ellipse cx="34.8" cy="39.2" rx="3.3" ry="2" fill="color-mix(in srgb, #FFB6C8 60%, var(--ck-accent))"/><path d="M32.9 40.1 L33.7 38.3 M34.4 40.2 L35.2 38.2 M35.9 40.1 L36.7 38.3" stroke="#5A4549" stroke-width="0.95" stroke-linecap="round"/><path d="M22.2 39.5 Q23.3 41.3 24.5 39.6 Q25.7 41.3 26.8 39.5" fill="none" stroke="#231F20" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M23.8 41.8 Q24.5 42.3 25.2 41.8" fill="none" stroke="#231F20" stroke-width="1.1" stroke-linecap="round"/></g></svg>`;
         const STAFF_SVG = `<svg viewBox="0 0 60 60" width="48" height="48"><g transform="rotate(14 30 30)"><path d="M24 9 L21 20 C21 26, 26 29, 28 30 L28 51 L32 51 L32 30 C34 29, 39 26, 39 20 L36 9 L34 19 C34 23, 26 23, 26 19 Z" fill="#FFFFFF" stroke="#7EA8C9" stroke-width="6" stroke-linejoin="round"/><path d="M30 29 L30 51" stroke="#3F566D" stroke-width="5.5" stroke-linecap="round"/><path d="M30 29 L30 51" stroke="#8AC0E2" stroke-width="2.5" stroke-linecap="round"/><path d="M23 9 C20 16, 21 27, 30 27 C39 27, 40 16, 37 9" fill="none" stroke="#3F566D" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M23 9 C20 16, 21 27, 30 27 C39 27, 40 16, 37 9" fill="none" stroke="#8AC0E2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g></svg>`;
         const DECO_PAIRS = [[FLOWER_SVG, COOKIE_SVG], [STAR_DECO_SVG, ACORN_SVG], [FISH_SVG, STAFF_SVG]];
         const STAR_RELOAD_SVG = `<svg viewBox="0 0 64 64" width="22" height="22" style="display:block;"><path d="M32 6 C35.5 6, 38 17, 41 19.5 C44 22, 55 21, 56.5 24.5 C58 28, 48.5 34.5, 47.5 38 C46.5 41.5, 51.5 52, 48.5 54.5 C45.5 57, 36.5 50.5, 32 50.5 C27.5 50.5, 18.5 57, 15.5 54.5 C12.5 52, 17.5 41.5, 16.5 38 C15.5 34.5, 6 28, 7.5 24.5 C9 21, 20 22, 23 19.5 C26 17, 28.5 6, 32 6 Z" fill="var(--ck-accent)" stroke="var(--ck-border)" stroke-width="4" stroke-linejoin="round"/><path d="M32 16 C34.2 16, 35.6 22.5, 37.5 24 C39.5 25.5, 46 25, 47 27 C48 29, 42 33, 41.2 35.2 C40.5 37.5, 43.5 43.5, 41.8 45 C40 46.5, 34.8 42.5, 32 42.5 C29.2 42.5, 24 46.5, 22.2 45 C20.5 43.5, 23.5 37.5, 22.8 35.2 C22 33, 16 29, 17 27 C18 25, 24.5 25.5, 26.5 24 C28.4 22.5, 29.8 16, 32 16 Z" fill="var(--ck-card)" opacity="0.85"/></svg>`;
@@ -235,13 +240,14 @@
             style.textContent = `
                 :root,body{--mat-sys-background:var(--ck-bg)!important;--mat-sys-surface:var(--ck-card)!important;--mat-sys-surface-bright:var(--ck-card)!important;--mat-sys-surface-dim:var(--ck-bg)!important;--mat-sys-surface-container-lowest:var(--ck-card)!important;--mat-sys-surface-container-low:var(--ck-card)!important;--mat-sys-surface-container:var(--ck-card)!important;--mat-sys-surface-container-high:var(--ck-card)!important;--mat-sys-surface-container-highest:var(--ck-sub)!important;--mat-sys-on-surface:var(--ck-text)!important;--mat-sys-on-surface-variant:var(--ck-text)!important;--mat-sidenav-content-background-color:var(--ck-bg)!important;--mat-sidenav-container-background-color:var(--ck-bg)!important;--mat-card-elevated-container-color:var(--ck-card)!important;--mat-card-outlined-container-color:var(--ck-card)!important;--mat-expansion-container-background-color:var(--ck-card)!important;--mdc-filled-text-field-container-color:var(--ck-card)!important;--mdc-outlined-text-field-container-color:var(--ck-card)!important;--mat-select-panel-background-color:var(--ck-card)!important;--mat-menu-container-color:var(--ck-card)!important;--color-surface:var(--ck-bg)!important;--color-surface-container:var(--ck-card)!important;--color-surface-container-low:var(--ck-card)!important;--color-surface-container-high:var(--ck-card)!important;--color-bg:var(--ck-bg)!important;--color-bg-secondary:var(--ck-card)!important;--color-v3-surface:var(--ck-bg)!important;--color-v3-surface-1:var(--ck-card)!important;--color-v3-surface-2:var(--ck-card)!important}
                 html,body{overflow-x:clip!important;max-width:100vw!important;overscroll-behavior:none!important;font-family:var(--ck-font)!important;background-color:var(--ck-bg)!important}
-                main,.mat-sidenav-container,.mat-drawer-container,.chat-container{overflow-x:clip!important;max-width:100%!important;box-sizing:border-box!important;overscroll-behavior-y:contain!important}
+                main,.mat-sidenav-container,.mat-drawer-container,.chat-container{overflow-x:clip!important;max-width:100%!important;box-sizing:border-box!important;overscroll-behavior-y:contain!important;overflow-anchor:none!important}
                 body,p,li,input,textarea,select,button,.ck-note-card{font-family:var(--ck-font)!important}
                 h1,h2,h3,h4,.ck-chat-name,.ck-modal-head h3{font-family:var(--ck-heading-font)!important}
                 code,pre,ms-code-block pre,ms-code-block code{font-family:var(--ck-mono-font)!important}
                 ms-prompt-box,ms-prompt-box *,ms-chat-turn,button,[role="button"],#ck-load-older-bar,.ck-collapse-bar,#ck-quick-ooc-trigger{touch-action:manipulation!important;-webkit-tap-highlight-color:transparent!important}
                 body,ms-app,ms-playground,ms-history,ms-history-v2,ms-library,.mat-app-background,.mat-sidenav-container,.mat-sidenav-content,.mat-drawer-container,.mat-drawer-content,main,.chat-view-container,.playground-container,.history-container{background-color:var(--ck-bg)!important;color:var(--ck-text)!important}
                 .bottom-container,.input-container,.prompt-container,footer,.ck-prompt-wrap,.ck-prompt-wrap>*:not(ms-prompt-box):not(#ck-ooc-side-wrap){background:transparent!important;background-color:transparent!important;background-image:none!important;color:var(--ck-text)!important}
+                .ck-prompt-wrap{transform:translate3d(0,0,0)!important;contain:layout style!important}
                 .bottom-container::before,.bottom-container::after,.input-container::before,.input-container::after,.prompt-container::before,.prompt-container::after,.ck-prompt-wrap::before,.ck-prompt-wrap::after,.chat-container::before,.chat-container::after,ms-autoscroll-container::before,ms-autoscroll-container::after{background:transparent!important;background-image:none!important}
                 :is(.chat-container,ms-autoscroll-container,.chat-view-container,.playground-container,.bottom-container,.input-container,.prompt-container,.ck-prompt-wrap){mask-image:none!important;-webkit-mask-image:none!important}
                 body .ck-tinted-surface.ck-tinted-surface{background:var(--ck-bg)!important;border:none!important;box-shadow:none!important;color:var(--ck-text)!important}
@@ -317,17 +323,24 @@
                 .mat-mdc-menu-panel .mat-mdc-menu-item:active{background:color-mix(in srgb,var(--ck-sub) 55%,transparent)!important}
                 .mat-mdc-menu-panel :is(.mat-ripple,.mat-ripple-element,.mat-mdc-focus-indicator,.mat-mdc-button-persistent-ripple),button :is(.mat-mdc-button-persistent-ripple,.mat-focus-indicator,.mat-mdc-focus-indicator,.mdc-icon-button__ripple){display:none!important;opacity:0!important}
                 .mat-mdc-dialog-container *,.mat-mdc-menu-panel *,.mat-mdc-select-panel *{color:var(--ck-text)!important}
-                .chat-container,ms-autoscroll-container{background:transparent!important}
+                .chat-container,ms-autoscroll-container{background:transparent!important;contain:style!important;overflow-anchor:none!important}
                 .disclaimer,.footer-disclaimer,ms-disclaimer,[class*="disclaimer"]{background:transparent!important;color:var(--ck-text)!important;opacity:.78}
-                ms-prompt-box{display:block!important;width:calc(100% - 16px)!important;max-width:calc(100% - 16px)!important;box-sizing:border-box!important;margin:0 8px 4px 8px!important;background-color:var(--ck-card)!important;border-radius:20px!important;border:2.5px solid var(--ck-border)!important;box-shadow:0 3px 0 var(--ck-accent)!important;color:var(--ck-text)!important;overflow:hidden!important;contain:style}
+                ms-prompt-box{display:block!important;width:calc(100% - 16px)!important;max-width:calc(100% - 16px)!important;box-sizing:border-box!important;margin:0 8px 4px 8px!important;background-color:var(--ck-card)!important;border-radius:20px!important;border:2.5px solid var(--ck-border)!important;box-shadow:0 3px 0 var(--ck-accent)!important;color:var(--ck-text)!important;overflow:hidden!important;contain:style!important;transform:translate3d(0,0,0)!important}
                 ms-prompt-box textarea,ms-prompt-box input{color:var(--ck-text)!important;background:transparent!important}
                 ms-prompt-box textarea::placeholder{color:var(--ck-text)!important;opacity:.6}
                 ms-prompt-box .prompt-input-wrapper,ms-prompt-box .prompt-box-container,.prompt-input-wrapper{border:none!important;box-shadow:none!important;background:transparent!important;max-width:100%!important;box-sizing:border-box!important}
                 ms-prompt-box button,ms-prompt-box .mat-mdc-outlined-button,ms-prompt-box .mat-mdc-icon-button{color:var(--ck-text)!important;background-color:var(--ck-card)!important;border:1.5px solid var(--ck-border)!important}
                 ms-prompt-box [class*="chip"],ms-prompt-box [class*="attachment"],ms-prompt-box .file-chip{background-color:var(--ck-card)!important;border-color:var(--ck-border)!important;color:var(--ck-text)!important}
                 ms-prompt-box .mat-icon,ms-prompt-box .material-symbols-outlined{color:var(--ck-text)!important}
-                .ck-note-card{display:block!important;position:relative!important;z-index:0!important;overflow:visible!important;width:calc(100% - 24px)!important;max-width:calc(100% - 24px)!important;box-sizing:border-box!important;background-color:var(--ck-card)!important;border:2.5px solid var(--ck-border)!important;border-radius:20px!important;padding:12px 12px 20px 12px!important;margin:24px 14px 18px 10px!important;color:var(--ck-text)!important;contain:style}
-                .ck-note-card.ck-collapsed{padding-bottom:10px!important;cursor:pointer!important;contain:layout style}
+                .ck-note-card{display:block!important;position:relative!important;z-index:0!important;overflow:visible!important;overflow-anchor:none!important;width:calc(100% - 24px)!important;max-width:calc(100% - 24px)!important;box-sizing:border-box!important;background-color:var(--ck-card)!important;border:2.5px solid var(--ck-border)!important;border-radius:20px!important;padding:12px 12px 20px 12px!important;margin:24px 14px 18px 10px!important;color:var(--ck-text)!important;contain:style!important}
+                html body ms-chat-turn.ck-note-card .chat-turn-container{display:flex!important;flex-direction:column!important;overflow:visible!important;overflow-anchor:none!important;position:relative!important;z-index:6!important}
+                html body ms-chat-turn.ck-note-card:not(.ck-actions-open) :is(.ck-actions-sticky-bar,.ck-actions-wrap,[class*="actions-container"],[class*="turn-actions"],[class*="turn-options"],[class*="actions-hover"],ms-chat-turn-options):not(:has(.turn-content,.user-prompt-container,ms-thought-chunk,.turn-footer,textarea)){height:0!important;min-height:0!important;max-height:0!important;margin:0!important;padding:0!important;border:none!important;opacity:0!important;overflow:hidden!important;pointer-events:none!important}
+                html body ms-chat-turn.ck-note-card.ck-actions-open .ck-actions-sticky-bar{position:sticky!important;top:58px!important;bottom:auto!important;left:auto!important;right:auto!important;align-self:flex-end!important;width:fit-content!important;height:28px!important;min-height:28px!important;max-height:28px!important;margin:0 0 -28px auto!important;padding:0!important;z-index:20!important;display:flex!important;align-items:center!important;justify-content:flex-end!important;background:transparent!important;border:none!important;box-shadow:none!important;overflow:visible!important;transform:none!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important;filter:drop-shadow(0 0 2px var(--ck-card)) drop-shadow(0 1px 2px var(--ck-card))!important}
+                html body ms-chat-turn.ck-note-card.ck-actions-open .ck-actions-wrap{display:inline-flex!important;align-items:center!important;gap:2px!important;width:fit-content!important;height:28px!important;min-height:28px!important;max-height:28px!important;margin:0!important;padding:0!important;background:transparent!important;border:none!important;box-shadow:none!important;position:relative!important;top:auto!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important;overflow:visible!important}
+                html body ms-chat-turn.ck-note-card .ck-actions-wrap :is(button,[role="button"]){--mat-icon-button-state-layer-color:transparent!important;--mdc-icon-button-hover-state-layer-opacity:0!important;--mdc-icon-button-focus-state-layer-opacity:0!important;--mdc-icon-button-pressed-state-layer-opacity:0!important;--mat-ripple-color:transparent!important;width:28px!important;min-width:28px!important;height:28px!important;min-height:28px!important;padding:0!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;background:transparent!important;border:none!important;border-radius:0!important;box-shadow:none!important;outline:none!important}
+                html body ms-chat-turn.ck-note-card .ck-actions-wrap :is(button,[role="button"])::before,html body ms-chat-turn.ck-note-card .ck-actions-wrap :is(button,[role="button"])::after,html body ms-chat-turn.ck-note-card .ck-actions-wrap :is(.mat-ripple,.mat-ripple-element,.mat-mdc-button-ripple,.mat-mdc-button-persistent-ripple,.mat-mdc-focus-indicator,.mat-focus-indicator,.mdc-icon-button__ripple){display:none!important;opacity:0!important;background:transparent!important}
+                .ck-note-card :is(.turn-content,.user-prompt-container){content-visibility:auto!important;contain-intrinsic-size:auto 120px!important}
+                .ck-note-card.ck-collapsed{padding-bottom:10px!important;cursor:pointer!important;contain:layout style!important}
                 .ck-note-card.ck-ultra-hidden{display:none!important}
                 .ck-rail-dot-hidden{display:none!important}
                 #ck-load-older-bar{position:relative;z-index:0;margin:10px 14px 8px 10px;padding:10px 12px;border-radius:16px;background:var(--ck-card);border:2px dashed var(--ck-border);color:var(--ck-text);font-size:12px;font-weight:700;text-align:center;line-height:1.5;cursor:pointer;user-select:none}
@@ -342,9 +355,6 @@
                 .ck-note-card mat-divider,.ck-note-card .mat-divider,.ck-note-card [class*="divider"],.ck-note-card [class*="separator"],.ck-note-card hr:not(.ck-keep){display:none!important;border:none!important;height:0!important}
                 .ck-note-card .turn-header,.ck-note-card [class*="turn-header"],.ck-note-card [class*="turn-information"],.ck-note-card [class*="author-container"],.ck-note-card .chat-turn-container>div{border-top:none!important;border-bottom:none!important}
                 .ck-note-card .ck-timer-hidden,.ck-note-card [class*="elapsed-time"],.ck-note-card [class*="run-time"],.ck-note-card [class*="duration"]{display:none!important}
-                .ck-note-card .ck-actions-wrap,.ck-note-card [class*="actions-container"],.ck-note-card [class*="turn-actions"]{background:transparent!important;border:none!important;box-shadow:none!important}
-                .ck-note-card [class*="actions-container"] :is(button,[role="button"]),.ck-note-card [class*="turn-actions"] :is(button,[role="button"]){border-radius:50%!important;background:transparent!important;border:1.5px solid transparent!important}
-                .ck-note-card [class*="actions-container"] :is(button,[role="button"]):is(:active,:hover),.ck-note-card [class*="turn-actions"] :is(button,[role="button"]):is(:active,:hover){background:var(--ck-sub)!important;border-color:var(--ck-border)!important}
                 .ck-note-card .turn-footer{background:transparent!important;border:none!important;box-shadow:none!important;padding:2px 0!important}
                 .ck-note-card .turn-footer>*{background:transparent!important}
                 .ck-note-card .turn-footer button{background-color:var(--ck-card)!important;border:1.5px solid var(--ck-border)!important;border-radius:50%!important;box-shadow:none!important}
@@ -373,7 +383,7 @@
                 .ck-note-card .ck-code-note pre code{background:transparent!important;padding:0!important;border:none!important;line-height:24px!important}
                 .ck-note-card pre.ck-code-note>code{padding-top:16px!important;padding-right:42px!important;background-position:0 16px!important;border-radius:16px!important}
                 .ck-note-card code:not(pre code):not(.ck-code-note code){background-color:var(--ck-note-bg)!important;border:1px solid color-mix(in srgb,var(--ck-border) 42%,transparent)!important;border-radius:6px!important;padding:1px 5px!important}
-                .ck-note-card table{max-width:100%!important;box-sizing:border-box!important;overflow-x:auto!important;background-color:var(--ck-note-bg)!important;border-radius:12px!important}
+                .ck-note-card table{max-width: 100%!important;box-sizing:border-box!important;overflow-x:auto!important;background-color:var(--ck-note-bg)!important;border-radius:12px!important}
                 .ck-note-card p,.ck-note-card li,.ck-note-card h1,.ck-note-card h2,.ck-note-card h3,.ck-note-card .material-symbols-outlined,.ck-note-card mat-icon{color:var(--ck-text)!important}
                 .ck-note-card :is(strong,b){color:var(--ck-text)!important;font-weight:700!important;background:linear-gradient(transparent 50%,var(--ck-hl-green) 50% 94%,transparent 94%)!important;padding:0 3px!important;border-radius:3px!important}
                 .ck-note-card :is(em,i):not(.material-symbols-outlined):not(.material-icons):not(mat-icon){color:var(--ck-text)!important;font-style:italic!important;background:linear-gradient(transparent 50%,var(--ck-hl-purple) 50% 94%,transparent 94%)!important;padding:0 3px!important;border-radius:3px!important}
@@ -401,6 +411,7 @@
                 body.ck-lock-bubble #ck-circle-bubble{cursor:pointer}
                 #ck-circle-bubble.playing{box-shadow:0 0 0 3px var(--ck-accent),0 4px 12px rgba(0,0,0,.25)}
                 #ck-circle-bubble.playing .ck-bubble-inner{animation:ck-spin 8s linear infinite}
+                body.ck-typing #ck-circle-bubble.playing .ck-bubble-inner{animation-play-state:paused!important}
                 @keyframes ck-spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
                 .ck-bubble-inner{width:100%;height:100%;display:flex;align-items:center;justify-content:center;pointer-events:none}
                 .ck-bubble-inner img{width:100%;height:100%;object-fit:cover}
@@ -541,7 +552,7 @@
         }
         async function applyTheme() { applyThemeVars(); await loadAllImages(); syncAssetPreviews(); }
 
-        function isNonPromptPath() {
+function isNonPromptPath() {
             return /\/(?:library|history|apps|gallery|dashboard|apikey|logs|usage)(?:\/|$)/i.test(location.pathname);
         }
 
@@ -736,7 +747,37 @@
         function scrollToChatBottom() { const c = getChatScrollContainer(); if (c) c.scrollTo({ top: c.scrollHeight, behavior: 'smooth' }); const t = document.querySelectorAll('ms-chat-turn'); if (t.length > 0) t[t.length - 1].scrollIntoView({ behavior: 'smooth', block: 'end' }); }
 
         let isDecorating = false, decoTimer = null, decoIndex = 0, histDecoIndex = 0, extraVisibleOld = 0, activeLikeFooter = null;
-        let lastPromptInputTs = 0, typingResumeTimer = null, postStreamTimer = null;
+        let lastPromptInputTs = 0, typingResumeTimer = null, postStreamTimer = null, deferredObserverWork = false;
+        let cachedPromptBox = null;
+
+        function isUserTyping() {
+            return (Date.now() - lastPromptInputTs) < 1200;
+        }
+        function clearTypingState() {
+            lastPromptInputTs = 0;
+            clearTimeout(typingResumeTimer);
+            if (document.body) document.body.classList.remove('ck-typing');
+        }
+        function markUserTyping(durationMs = 1250) {
+            const now = Date.now();
+            lastPromptInputTs = now - (1250 - durationMs);
+            if (document.body && !document.body.classList.contains('ck-typing')) {
+                document.body.classList.add('ck-typing');
+            }
+            clearTimeout(typingResumeTimer);
+            typingResumeTimer = setTimeout(() => {
+                if (document.body) document.body.classList.remove('ck-typing');
+                if (deferredObserverWork) {
+                    deferredObserverWork = false;
+                    const turns = document.querySelectorAll('ms-chat-turn');
+                    if (turns.length > 0) pendingDirtyTurns.add(turns[turns.length - 1]);
+                    pendingNeedsLayoutWork = true;
+                    runIncrementalUpdate();
+                } else if (pendingDirtyTurns.size > 0 || pendingNeedsLayoutWork || pendingNeedsOverlayCheck || pendingRailSync) {
+                    runIncrementalUpdate();
+                }
+            }, durationMs);
+        }
 
         function detectRole(turnEl) {
             const attr = (turnEl.getAttribute('data-turn-role') || turnEl.className || '').toLowerCase();
@@ -937,6 +978,7 @@
             if (staggeredScheduled) return;
             staggeredScheduled = true;
             const runNext = () => {
+                if (isUserTyping()) { staggeredScheduled = false; deferredObserverWork = true; return; }
                 if (!staggeredQueue.length) { staggeredScheduled = false; return; }
                 const next = staggeredQueue.pop();
                 if (next && next.isConnected && !next.classList.contains('ck-collapsed') && !next.classList.contains('ck-ultra-hidden')) {
@@ -953,8 +995,14 @@
                 if (!entry.isIntersecting) return;
                 const turn = entry.target;
                 turnViewportObserver.unobserve(turn);
+                if (isUserTyping()) {
+                    pendingDirtyTurns.add(turn);
+                    deferredObserverWork = true;
+                    return;
+                }
                 if (!turn.classList.contains('ck-ultra-hidden') && !turn.classList.contains('ck-collapsed')) {
                     requestAnimationFrame(() => {
+                        if (isUserTyping()) { pendingDirtyTurns.add(turn); deferredObserverWork = true; return; }
                         if (!turn.isConnected || turn.classList.contains('ck-ultra-hidden') || turn.classList.contains('ck-collapsed')) return;
                         isDecorating = true;
                         try { ensureTurnChrome(turn); processTurnBody(turn); } finally { isDecorating = false; }
@@ -1089,17 +1137,47 @@
             });
         }
 
+        function tagActionsContainer(wrap, turn) {
+            if (!wrap) return;
+            if (!wrap.querySelector('.turn-content, .user-prompt-container, ms-thought-chunk, .turn-footer, textarea')) {
+                wrap.classList.add('ck-actions-wrap');
+            }
+            let p = wrap, stickyTarget = wrap;
+            while (p && p !== turn && !p.classList.contains('chat-turn-container')) {
+                if (!p.querySelector('.turn-content, .user-prompt-container, ms-thought-chunk, .turn-footer, textarea')) {
+                    stickyTarget = p;
+                } else {
+                    break;
+                }
+                p = p.parentElement;
+            }
+            stickyTarget.classList.add('ck-actions-sticky-bar');
+            if (stickyTarget.parentElement && stickyTarget.parentElement !== turn) {
+                const parentBox = stickyTarget.parentElement;
+                const pos = getComputedStyle(parentBox).position;
+                if (pos === 'sticky' || pos === 'fixed' || pos === 'absolute') {
+                    parentBox.style.setProperty('position', 'relative', 'important');
+                    parentBox.style.setProperty('top', 'auto', 'important');
+                }
+                parentBox.style.setProperty('display', 'flex', 'important');
+                parentBox.style.setProperty('flex-direction', 'column', 'important');
+                parentBox.style.setProperty('overflow', 'visible', 'important');
+            }
+        }
         function replaceReloadStarIcons(targetTurns) {
             (targetTurns || getActiveVisibleTurns()).forEach((turn) => {
-                turn.querySelectorAll('button:not([data-ck-star-done])').forEach((btn) => {
+                turn.querySelectorAll('button').forEach((btn) => {
+                    if (btn.closest('.turn-footer, .ck-code-note, ms-thought-chunk, .turn-content, .user-prompt-container, .ck-chat-header')) return;
                     const aria = (btn.getAttribute('aria-label') || btn.getAttribute('mattooltip') || btn.title || '').toLowerCase();
                     const iconSpan = btn.querySelector('.material-symbols-outlined, mat-icon'), iconText = iconSpan ? iconSpan.textContent.trim().toLowerCase() : '';
-                    const isMiddle = btn.querySelector('svg') && ((btn.previousElementSibling ? btn.previousElementSibling.textContent.toLowerCase() : '').includes('edit') || (btn.nextElementSibling ? btn.nextElementSibling.textContent.toLowerCase() : '').includes('more_vert'));
-                    if (aria.includes('rerun') || aria.includes('regenerate') || aria.includes('retry') || aria.includes('refresh') || ['refresh','autorenew','spark','replay','sparkle'].includes(iconText) || isMiddle) {
+                    const isMiddle = !btn.dataset.ckStarDone && btn.querySelector('svg') && ((btn.previousElementSibling ? btn.previousElementSibling.textContent.toLowerCase() : '').includes('edit') || (btn.nextElementSibling ? btn.nextElementSibling.textContent.toLowerCase() : '').includes('more_vert'));
+                    if (!btn.dataset.ckStarDone && (aria.includes('rerun') || aria.includes('regenerate') || aria.includes('retry') || aria.includes('refresh') || ['refresh','autorenew','spark','replay','sparkle'].includes(iconText) || isMiddle)) {
                         btn.dataset.ckStarDone = '1';
                         Array.from(btn.children).forEach((ch) => { if (!ch.classList.contains('mat-mdc-button-touch-target') && !ch.classList.contains('mat-ripple')) ch.style.display = 'none'; });
                         const sw = document.createElement('span'); sw.className = 'ck-star-reload-wrap'; sw.innerHTML = STAR_RELOAD_SVG; btn.appendChild(sw);
-                        if (btn.parentElement) btn.parentElement.classList.add('ck-actions-wrap');
+                        tagActionsContainer(btn.parentElement, turn);
+                    } else if ((iconText === 'edit' || iconText === 'more_vert') && btn.parentElement && btn.parentElement.querySelectorAll('button').length >= 2) {
+                        tagActionsContainer(btn.parentElement, turn);
                     }
                 });
             });
@@ -1199,7 +1277,26 @@
                 newTurns.forEach((turn) => {
                     turn.dataset.ckDecorated = '1'; turn.dataset.ckDecoIdx = String(decoIndex++); turn.dataset.ckRole = detectRole(turn);
                     turn.classList.add('ck-note-card');
-                    turn.addEventListener('click', () => { if (turn.classList.contains('ck-collapsed')) expandTurnCard(turn, true); });
+                    turn.addEventListener('click', (e) => {
+                        if (turn.classList.contains('ck-collapsed')) {
+                            expandTurnCard(turn, true);
+                            return;
+                        }
+                        const t = e.target;
+                        if (t && t.closest && t.closest('.ck-actions-wrap, .turn-footer, ms-thought-chunk, .ck-code-note, .ck-collapse-bar, button, a, input, textarea, select')) return;
+                        const sel = window.getSelection ? String(window.getSelection()) : '';
+                        if (sel && sel.trim().length > 0) return;
+                        const willOpen = !turn.classList.contains('ck-actions-open');
+                        document.querySelectorAll('ms-chat-turn.ck-actions-open').forEach((other) => {
+                            if (other !== turn) other.classList.remove('ck-actions-open');
+                        });
+                        turn.classList.toggle('ck-actions-open', willOpen);
+                        if (willOpen) {
+                            replaceReloadStarIcons([turn]);
+                            setTimeout(() => { if (turn.classList.contains('ck-actions-open')) replaceReloadStarIcons([turn]); }, 80);
+                            setTimeout(() => { if (turn.classList.contains('ck-actions-open')) replaceReloadStarIcons([turn]); }, 240);
+                        }
+                    });
                 });
                 if (newTurns.length > 0) applyAntiLagCollapse();
                 else syncRightRailWithVisibleTurns();
@@ -1254,11 +1351,38 @@
         const origReplaceState = history.replaceState; history.replaceState = function () { const r = origReplaceState.apply(this, arguments); onRouteChangeInstant(); return r; };
         window.addEventListener('popstate', onRouteChangeInstant);
 
-        let cachedPromptBox = null;
-        document.addEventListener('input', (e) => {
+        const isInsidePromptBox = (target) => {
+            if (!target || target.nodeType !== 1 && target.nodeType !== 3) return false;
+            const el = target.nodeType === 3 ? target.parentElement : target;
+            if (!el) return false;
             if (!cachedPromptBox || !cachedPromptBox.isConnected) cachedPromptBox = document.querySelector('ms-prompt-box');
-            if (cachedPromptBox && cachedPromptBox.contains(e.target)) lastPromptInputTs = Date.now();
+            return !!(cachedPromptBox && cachedPromptBox.contains(el));
+        };
+        const onPromptTypingEvent = (e) => {
+            if (isInsidePromptBox(e.target)) markUserTyping(1250);
+        };
+        document.addEventListener('keydown', (e) => {
+            if (!isInsidePromptBox(e.target)) return;
+            if (e.key === 'Enter' && !e.shiftKey) {
+                clearTypingState();
+                return;
+            }
+            markUserTyping(1250);
         }, true);
+        document.addEventListener('beforeinput', onPromptTypingEvent, true);
+        document.addEventListener('input', onPromptTypingEvent, true);
+        document.addEventListener('compositionstart', onPromptTypingEvent, true);
+        document.addEventListener('compositionupdate', onPromptTypingEvent, true);
+        document.addEventListener('focusin', (e) => {
+            if (isInsidePromptBox(e.target)) markUserTyping(600);
+        }, true);
+        document.addEventListener('pointerdown', (e) => {
+            if (!isInsidePromptBox(e.target)) {
+                clearTypingState();
+            } else if (e.target && e.target.closest && e.target.closest('button')) {
+                clearTypingState();
+            }
+        }, { capture: true, passive: true });
 
         let pendingDirtyTurns = new Set(), pendingNeedsOverlayCheck = false, pendingNeedsLayoutWork = false, pendingRailSync = false;
         function runIncrementalUpdate() {
@@ -1284,6 +1408,10 @@
         const OVERLAY_SELECTOR = 'mat-drawer, mat-sidenav, ms-navbar, ms-nav, ms-left-nav, ms-sidenav, nav.ck-main-nav, ms-right-panel, ms-run-settings, .mat-drawer-backdrop, .cdk-overlay-backdrop, .cdk-overlay-container, .cdk-overlay-pane, [class*="backdrop"], [class*="scrim"], [class*="drawer"], [class*="run-settings"], [class*="right-panel"], [class*="left-nav"]';
         const observer = new MutationObserver((mutations) => {
             if (isDecorating) return;
+            if (isUserTyping()) {
+                deferredObserverWork = true;
+                return;
+            }
             if (!cachedPromptBox || !cachedPromptBox.isConnected) cachedPromptBox = document.querySelector('ms-prompt-box');
             const modalEl = document.getElementById('ck-modal');
             const oocPopEl = document.getElementById('ck-quick-ooc-popover');
@@ -1303,7 +1431,16 @@
                 if (t.closest && t.closest('header, ms-header, ms-toolbar, .ck-top-bar')) continue;
                 if (t.closest && t.closest('ms-prompt-scrollbar')) { pendingRailSync = true; relevant = true; continue; }
                 const turn = t.closest ? t.closest('ms-chat-turn') : null;
-                if (turn) { if (!turn.querySelector('textarea')) { pendingDirtyTurns.add(turn); relevant = true; } continue; }
+                if (turn) {
+                    if (!turn.querySelector('textarea')) {
+                        if (m.addedNodes && Array.from(m.addedNodes).some(n => n.nodeType === 1 && (n.tagName === 'BUTTON' || (n.querySelector && n.querySelector('button'))))) {
+                            delete turn.dataset.ckBtnsDone;
+                        }
+                        pendingDirtyTurns.add(turn);
+                        relevant = true;
+                    }
+                    continue;
+                }
                 if (m.addedNodes && m.addedNodes.length > 0) {
                     let found = false;
                     for (let j = 0; j < m.addedNodes.length; j++) {
@@ -1327,13 +1464,6 @@
                 requestAnimationFrame(() => { syncBodyStateClasses(); checkOverlayOpen(); });
             }
             if (!relevant) return;
-            if (Date.now() - lastPromptInputTs < 1200) {
-                clearTimeout(typingResumeTimer);
-                typingResumeTimer = setTimeout(() => {
-                    if (pendingDirtyTurns.size > 0 || pendingNeedsLayoutWork || pendingNeedsOverlayCheck || pendingRailSync) runIncrementalUpdate();
-                }, 1250);
-                return;
-            }
             clearTimeout(decoTimer);
             const delay = document.getElementById('ck-dino-loader') ? 80 : (isActivelyStreaming() ? 800 : 320);
             decoTimer = setTimeout(runIncrementalUpdate, delay);
@@ -1341,6 +1471,7 @@
         observer.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'style', 'aria-hidden', 'hidden'] });
 
         const onTransitionOverlay = (e) => {
+            if (isUserTyping()) return;
             const t = e.target;
             if (t && t.nodeType === 1 && ((t.matches && t.matches(OVERLAY_SELECTOR)) || (t.closest && t.closest(OVERLAY_SELECTOR)))) {
                 checkOverlayOpen();
@@ -1351,6 +1482,7 @@
 
         let scrollTintTimer = null;
         document.addEventListener('scroll', (e) => {
+            if (isUserTyping()) return;
             if (e.target && e.target.closest && (e.target.closest('.mdc-dialog__surface, [role="dialog"]') || isHistoryPage())) {
                 clearTimeout(scrollTintTimer); scrollTintTimer = setTimeout(() => { decorateHistoryCards(); tintWhiteContainers(); }, 120);
             }
@@ -1386,6 +1518,9 @@
 
         document.addEventListener('click', (e) => {
             const t = e.target;
+            if (t && t.closest && !t.closest('ms-chat-turn.ck-note-card, .cdk-overlay-pane, #ck-modal, #ck-quick-ooc-popover')) {
+                document.querySelectorAll('ms-chat-turn.ck-actions-open').forEach((card) => card.classList.remove('ck-actions-open'));
+            }
             if (t && t.closest && t.closest('ms-prompt-box, #ck-modal, #ck-quick-ooc-popover')) return;
             if (t && t.closest && t.closest('.ck-note-card') && !t.closest('button, [role="button"]')) return;
             syncBodyStateClasses();
@@ -1399,10 +1534,11 @@
             }, 50);
         });
 
-        function createUI() {
+function createUI() {
             if (document.getElementById('ck-circle-bubble')) return;
             const cfg = getConfig();
-            const mediaPlayer = document.createElement('video'); mediaPlayer.id = 'ck-audio-player'; mediaPlayer.loop = true; mediaPlayer.playsInline = true; mediaPlayer.setAttribute('playsinline', ''); mediaPlayer.setAttribute('webkit-playsinline', ''); mediaPlayer.preload = 'auto'; mediaPlayer.volume = cfg.musicVolume ?? 0.7; mediaPlayer.style.cssText = 'position:fixed;left:-20px;top:-20px;width:2px;height:2px;opacity:0.001;pointer-events:none;z-index:-1;'; document.body.appendChild(mediaPlayer);
+            const initVolPct = Math.max(0, Math.min(100, Math.round((cfg.musicVolume ?? 0.7) * 100)));
+            const mediaPlayer = document.createElement('video'); mediaPlayer.id = 'ck-audio-player'; mediaPlayer.loop = true; mediaPlayer.playsInline = true; mediaPlayer.setAttribute('playsinline', ''); mediaPlayer.setAttribute('webkit-playsinline', ''); mediaPlayer.preload = 'auto'; mediaPlayer.volume = initVolPct / 100; mediaPlayer.muted = (initVolPct === 0); mediaPlayer.style.cssText = 'position:fixed;left:-20px;top:-20px;width:2px;height:2px;opacity:0.001;pointer-events:none;z-index:-1;'; document.body.appendChild(mediaPlayer);
             const ytHost = document.createElement('div'); ytHost.id = 'ck-yt-host'; document.body.appendChild(ytHost);
             const oocPopover = document.createElement('div'); oocPopover.id = 'ck-quick-ooc-popover'; document.body.appendChild(oocPopover);
             document.addEventListener('click', (e) => { if (!oocPopover.contains(e.target) && e.target.id !== 'ck-quick-ooc-trigger') oocPopover.classList.remove('open'); });
@@ -1435,8 +1571,8 @@
 
             const modal = document.createElement('div'); modal.id = 'ck-modal';
             modal.innerHTML = `<div id="ck-modal-box"><div class="ck-modal-head"><div style="display:flex; justify-content:space-between; align-items:center;"><h3 style="margin:0; font-size:16px;">🌸 Cài đặt</h3><button id="ck-close-modal" class="ck-btn-small">Đóng ✕</button></div><div class="ck-tabs"><button class="ck-tab-btn active" data-tab="tab-profile">👤 Hồ sơ</button><button class="ck-tab-btn" data-tab="tab-style">🎨 Theme</button><button class="ck-tab-btn" data-tab="tab-ooc">⚡ Tối ưu</button></div></div><div class="ck-modal-body" id="ck-modal-body">
-                <div id="tab-profile" class="ck-tab-panel active"><div class="ck-section"><div class="ck-profile-grid"><div class="ck-profile-col"><div class="ck-profile-role-tag">🌷 User</div><div id="ck-user-avt-preview" class="ck-avt-circle-preview" title="Chạm để đổi ảnh">🌷</div><div class="ck-profile-avt-actions"><button id="ck-user-avt-btn" class="ck-btn-small">📷 Ảnh</button><button id="ck-user-avt-clear" class="ck-btn-small">✕</button></div><input type="text" id="ck-user-name" placeholder="Tên User..." class="ck-input ck-profile-name-input"/><input type="file" id="ck-user-avt" accept="image/*" style="display:none;"/></div><div class="ck-profile-col"><div class="ck-profile-role-tag">✨ Char</div><div id="ck-ai-avt-preview" class="ck-avt-circle-preview" title="Chạm để đổi ảnh">✨</div><div class="ck-profile-avt-actions"><button id="ck-ai-avt-btn" class="ck-btn-small">📷 Ảnh</button><button id="ck-ai-avt-clear" class="ck-btn-small">✕</button></div><input type="text" id="ck-ai-name" placeholder="Tên Char" class="ck-input ck-profile-name-input"/><input type="file" id="ck-ai-avt" accept="image/*" style="display:none;"/></div></div></div><div class="ck-section"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;"><span style="font-weight:700; font-size:13px;">🎵 Nhạc nền</span><div style="display:flex; gap:5px; align-items:center;"><button id="ck-music-toggle" class="ck-btn-small">▶ Phát nhạc</button><button id="ck-music-clear" class="ck-btn-small" title="Tắt & xóa nhạc nền">✕</button></div></div><div style="font-size:12px; margin-bottom:6px;">Bài: <strong id="ck-music-label"></strong></div><input type="range" id="ck-volume-range" min="0" max="1" step="0.05" value="${cfg.musicVolume ?? 0.7}" style="width:100%; margin-bottom:8px;"><input type="file" id="ck-music-file" accept="audio/*,video/*,.mp3,.m4a,.wav,.aac,.ogg,.mov,.mp4" class="ck-input" style="padding:4px; margin-bottom:6px;"/><div style="display:flex; gap:6px;"><input type="text" id="ck-music-url" placeholder="Dán link YouTube hoặc .mp3..." class="ck-input"/><button id="ck-music-save-url" class="ck-btn-small">Lưu</button></div><div id="ck-yt-slot" style="display:none; width:100%; height:150px; margin-top:8px; border-radius:12px;"></div><div id="ck-yt-hint" style="display:none; font-size:11px; opacity:0.78; margin-top:4px;">💡 Nếu iOS chặn tự phát, chạm 1 lần vào khung YouTube ở trên rồi đóng cài đặt vẫn nghe bình thường.</div></div></div>
-                <div id="tab-style" class="ck-tab-panel"><div class="ck-subtab-bar"><button type="button" class="ck-subtab-btn active" data-subtab="subtab-colors">màu sắc</button><button type="button" class="ck-subtab-btn" data-subtab="subtab-fonts">kiểu chữ</button></div><div id="subtab-colors" class="ck-subtab-panel active"><div class="ck-palette-head"><strong>bảng màu</strong><span>14 lựa chọn · sáng | tối</span></div><div id="ck-theme-grid" class="ck-theme-grid"></div><div id="ck-custom-color-box" class="ck-section" style="display:${cfg.themePreset === 'custom' ? 'block' : 'none'};"><div style="font-weight:700; font-size:12.5px; margin-bottom:4px;">🎨 Tùy chỉnh màu riêng</div><div class="ck-color-grid"><div class="ck-color-item"><span>Nền ngoài</span><input type="color" id="ck-c-bg" value="${cfg.customColors.bg}"/></div><div class="ck-color-item"><span>Trong viền</span><input type="color" id="ck-c-card" value="${cfg.customColors.card}"/></div><div class="ck-color-item"><span>Viền khung</span><input type="color" id="ck-c-border" value="${cfg.customColors.border}"/></div><div class="ck-color-item"><span>Màu nút & Sao</span><input type="color" id="ck-c-accent" value="${cfg.customColors.accent}"/></div><div class="ck-color-item" style="grid-column:span 2;"><span>Màu chữ</span><input type="color" id="ck-c-text" value="${cfg.customColors.text}"/></div></div></div><div class="ck-section"><div class="ck-row"><label>🫧 Ảnh Icon cho nút tròn</label><div style="display:flex; gap:6px;"><input type="file" id="ck-icon-file" accept="image/*" class="ck-input" style="padding:4px;"/><button id="ck-icon-clear" class="ck-btn-small">Mặc định</button></div></div><div class="ck-row" style="display:flex; flex-direction:column; gap:8px; margin-top:10px;"><label style="margin:0; display:flex; align-items:center; gap:6px;"><input type="checkbox" id="ck-toggle-note-deco" ${cfg.showNoteDeco ? 'checked' : ''}/> Hiện sticker trên góc khung (Hoa, Bánh, Sao, Cá, Gậy, Hạt dẻ)</label><label style="margin:0; display:flex; align-items:center; gap:6px;"><input type="checkbox" id="ck-lock-bubble" ${cfg.lockBubble ? 'checked' : ''}/> 🔒 Khóa cố định vị trí nút tròn</label></div></div></div>
+                <div id="tab-profile" class="ck-tab-panel active"><div class="ck-section"><div class="ck-profile-grid"><div class="ck-profile-col"><div class="ck-profile-role-tag">🌷 User</div><div id="ck-user-avt-preview" class="ck-avt-circle-preview" title="Chạm để đổi ảnh">🌷</div><div class="ck-profile-avt-actions"><button id="ck-user-avt-btn" class="ck-btn-small">📷 Ảnh</button><button id="ck-user-avt-clear" class="ck-btn-small">✕</button></div><input type="text" id="ck-user-name" placeholder="Tên User..." class="ck-input ck-profile-name-input"/><input type="file" id="ck-user-avt" accept="image/*" style="display:none;"/></div><div class="ck-profile-col"><div class="ck-profile-role-tag">✨ Char</div><div id="ck-ai-avt-preview" class="ck-avt-circle-preview" title="Chạm để đổi ảnh">✨</div><div class="ck-profile-avt-actions"><button id="ck-ai-avt-btn" class="ck-btn-small">📷 Ảnh</button><button id="ck-ai-avt-clear" class="ck-btn-small">✕</button></div><input type="text" id="ck-ai-name" placeholder="Tên Char" class="ck-input ck-profile-name-input"/><input type="file" id="ck-ai-avt" accept="image/*" style="display:none;"/></div></div></div><div class="ck-section"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;"><span style="font-weight:700; font-size:13px;">🎵 Nhạc nền</span><div style="display:flex; gap:5px; align-items:center;"><button id="ck-music-toggle" class="ck-btn-small">▶ Phát nhạc</button><button id="ck-music-clear" class="ck-btn-small" title="Tắt & xóa nhạc nền">✕</button></div></div><div style="font-size:12px; margin-bottom:6px;">Bài: <strong id="ck-music-label"></strong></div><div style="display:flex; align-items:center; justify-content:space-between; font-size:11.5px; font-weight:700; margin-bottom:3px;"><span>🔊 Âm lượng</span><span id="ck-volume-val" class="ck-size-badge" style="min-width:38px; padding:1px 7px;">${initVolPct}</span></div><div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;"><span style="font-size:11px; font-weight:700; opacity:0.8; min-width:10px;">0</span><input type="range" id="ck-volume-range" min="0" max="100" step="1" value="${initVolPct}" style="flex:1; accent-color:var(--ck-border); margin:0;"><span style="font-size:11px; font-weight:700; opacity:0.8; min-width:22px; text-align:right;">100</span></div><input type="file" id="ck-music-file" accept="audio/*,video/*,.mp3,.m4a,.wav,.aac,.ogg,.mov,.mp4" class="ck-input" style="padding:4px; margin-bottom:6px;"/><div style="display:flex; gap:6px;"><input type="text" id="ck-music-url" placeholder="Dán link YouTube hoặc .mp3..." class="ck-input"/><button id="ck-music-save-url" class="ck-btn-small">Lưu</button></div><div id="ck-yt-slot" style="display:none; width:100%; height:150px; margin-top:8px; border-radius:12px;"></div><div id="ck-yt-hint" style="display:none; font-size:11px; opacity:0.78; margin-top:4px;">💡 Nếu iOS chặn tự phát, chạm 1 lần vào khung YouTube ở trên rồi đóng cài đặt vẫn nghe bình thường.</div></div></div>
+                <div id="tab-style" class="ck-tab-panel"><div class="ck-subtab-bar"><button type="button" class="ck-subtab-btn active" data-subtab="subtab-colors">màu sắc</button><button type="button" class="ck-subtab-btn" data-subtab="subtab-fonts">kiểu chữ</button></div><div id="subtab-colors" class="ck-subtab-panel active"><div class="ck-palette-head"><strong>bảng màu</strong><span>14 lựa chọn · sáng | tối</span></div><div id="ck-theme-grid" class="ck-theme-grid"></div><div id="ck-custom-color-box" class="ck-section" style="display:${cfg.themePreset === 'custom' ? 'block' : 'none'};"><div style="font-weight:700; font-size:12.5px; margin-bottom:4px;">🎨 Tùy chỉnh màu riêng</div><div class="ck-color-grid"><div class="ck-color-item"><span>Nền ngoài</span><input type="color" id="ck-c-bg" value="${cfg.customColors.bg}"/></div><div class="ck-color-item"><span>Trong viền</span><input type="color" id="ck-c-card" value="${cfg.customColors.card}"/></div><div class="ck-color-item"><span>Viền khung</span><input type="color" id="ck-c-border" value="${cfg.customColors.border}"/></div><div class="ck-color-item"><span>Màu nút & Sao</span><input type="color" id="ck-c-accent" value="${cfg.customColors.accent}"/></div><div class="ck-color-item" style="grid-column:span 2;"><span>Màu chữ</span><input type="color" id="ck-c-text" value="${cfg.customColors.text}"/></div></div></div><div class="ck-section"><div class="ck-row"><label>🫧 Ảnh Icon cho cài đặt</label><div style="display:flex; gap:6px;"><input type="file" id="ck-icon-file" accept="image/*" class="ck-input" style="padding:4px;"/><button id="ck-icon-clear" class="ck-btn-small">Mặc định</button></div></div><div class="ck-row" style="display:flex; flex-direction:column; gap:8px; margin-top:10px;"><label style="margin:0; display:flex; align-items:center; gap:6px;"><input type="checkbox" id="ck-toggle-note-deco" ${cfg.showNoteDeco ? 'checked' : ''}/> Hiện sticker trên góc khung</label><label style="margin:0; display:flex; align-items:center; gap:6px;"><input type="checkbox" id="ck-lock-bubble" ${cfg.lockBubble ? 'checked' : ''}/> 🔒 Khóa cố định vị trí cài đặt</label></div></div></div>
                 <div id="subtab-fonts" class="ck-subtab-panel"><div class="ck-section"><div class="ck-palette-head" style="margin-bottom:10px;"><strong>font chữ</strong></div><div class="ck-row"><label>nội dung (body)</label><select id="ck-font-select" class="ck-select"></select></div><div class="ck-row"><label>tiêu đề (heading)</label><select id="ck-heading-font-select" class="ck-select"></select></div><div class="ck-row"><label>code / monospace</label><select id="ck-mono-font-select" class="ck-select"></select></div><div class="ck-row"><label>cỡ chữ</label><div class="ck-size-row"><button type="button" id="ck-font-size-dec" class="ck-btn-small">−</button><input type="range" id="ck-font-size-range" min="11" max="22" step="1" value="${cfg.fontSize || 14}"/><button type="button" id="ck-font-size-inc" class="ck-btn-small">+</button><span id="ck-font-size-val" class="ck-size-badge">${cfg.fontSize || 14}px</span></div></div></div><div class="ck-palette-head"><strong>xem trước</strong></div><div id="ck-font-preview" class="ck-font-preview-box"><div class="ck-prev-heading">Test tiêu đề</div><div class="ck-prev-body">“Alo” <span class="ck-prev-strong">thank you</span> <span class="ck-prev-em">good bye</span><div style="margin-top:6px;">Tiếng Việt đủ dấu: ắ ằ ẳ ẵ ặ ơ ư đ ·</div></div><div class="ck-prev-code">code = "alo";</div></div></div></div>
                 <div id="tab-ooc" class="ck-tab-panel"><div class="ck-section"><div style="font-weight:700; font-size:13px; margin-bottom:8px;">🚀 Tối ưu chống lag (Khi nhiều Token)</div><div class="ck-row" style="display:flex; flex-direction:column; gap:8px;"><label style="margin:0; display:flex; align-items:center; gap:6px;"><input type="checkbox" id="ck-ultra-light" ${cfg.ultraLightMode ? 'checked' : ''}/> 🚀 Chế độ Siêu mượt (Ẩn hẳn tin quá cũ)</label><label style="margin:0; display:flex; align-items:center; gap:6px;"><input type="checkbox" id="ck-collapse-old" ${cfg.collapseOldTurns ? 'checked' : ''}/> Tự động thu gọn tin nhắn cũ</label><div style="display:flex; align-items:center; justify-content:space-between; gap:8px;"><span style="font-size:12px; font-weight:700;">Số tin mới giữ mở:</span><select id="ck-keep-count" class="ck-select" style="width:96px; padding:4px 8px;"><option value="2">2 tin</option><option value="3">3 tin</option><option value="4">4 tin</option><option value="5">5 tin</option><option value="6">6 tin</option><option value="7">7 tin</option><option value="8">8 tin</option><option value="9">9 tin</option><option value="10">10 tin</option></select></div><label style="margin:0; display:flex; align-items:center; gap:6px;"><input type="checkbox" id="ck-hide-thinking" ${cfg.hideThinking ? 'checked' : ''}/> Tự động ẩn mọi khối Thinking</label></div><div style="display:flex; gap:6px; margin-top:8px;"><button id="ck-collapse-now" class="ck-btn-small" style="flex:1;">Thu gọn bớt</button><button id="ck-expand-all" class="ck-btn-small" style="flex:1;">Mở tất cả</button></div></div><div class="ck-section"><div style="font-weight:700; font-size:13px; margin-bottom:8px;">⚡ Danh sách Quick OOC</div><div id="ck-ooc-list"></div><hr style="border:none; border-top:1.5px dashed var(--ck-border); margin:10px 0; opacity:0.5;"/><div style="font-weight:700; font-size:12.5px; margin-bottom:6px;">➕ Thêm lệnh mới</div><div class="ck-row"><input type="text" id="ck-new-ooc-label" placeholder="Tên nút ngắn (VD: 🌸 Đổi góc nhìn)" class="ck-input" style="margin-bottom:6px;"/><textarea id="ck-new-ooc-text" rows="2" placeholder="Nội dung lệnh OOC muốn chèn..." class="ck-textarea"></textarea></div><button id="ck-add-ooc-btn" class="ck-btn-small" style="width:100%; padding:8px;">+ Lưu lệnh mới</button></div></div>
             </div></div>`;
@@ -1528,6 +1664,20 @@
             const musicBtn = document.getElementById('ck-music-toggle'), musicClearBtn = document.getElementById('ck-music-clear'), ytSlot = document.getElementById('ck-yt-slot'), ytHint = document.getElementById('ck-yt-hint');
             function updateMusicUI(isPlaying) { musicBtn.textContent = isPlaying ? '⏸ Tạm dừng' : '▶ Phát nhạc'; bubble.classList.toggle('playing', isPlaying); badge.style.display = isPlaying ? 'flex' : 'none'; }
             function sendYtCmd(func, args = []) { const iframe = ytHost.querySelector('iframe'); if (iframe && iframe.contentWindow) iframe.contentWindow.postMessage(JSON.stringify({ event: 'command', func, args }), '*'); }
+            function applyVolumeLevel(volPct) {
+                const clamped = Math.max(0, Math.min(100, Math.round(Number(volPct) || 0)));
+                const vol = clamped / 100;
+                mediaPlayer.volume = vol;
+                mediaPlayer.muted = (clamped === 0);
+                if (clamped === 0) {
+                    sendYtCmd('mute');
+                    sendYtCmd('setVolume', [0]);
+                } else {
+                    sendYtCmd('unMute');
+                    sendYtCmd('setVolume', [clamped]);
+                }
+                return { clamped, vol };
+            }
             function syncYtSlotPos() {
                 const cur = getConfig(), isYt = cur.musicType === 'yt' && !!cur.musicYtId;
                 ytSlot.style.display = isYt ? 'block' : 'none'; ytHint.style.display = isYt ? 'block' : 'none';
@@ -1544,7 +1694,7 @@
             function loadYouTubePlayer(videoId) {
                 if (!videoId) { ytHost.innerHTML = ''; syncYtSlotPos(); return; }
                 ytHost.innerHTML = `<iframe src="https://www.youtube.com/embed/${videoId}?enablejsapi=1&playsinline=1&loop=1&playlist=${videoId}&rel=0&origin=${encodeURIComponent(location.origin)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
-                ytHost.querySelector('iframe').onload = () => setTimeout(() => sendYtCmd('setVolume', [Math.round((getConfig().musicVolume ?? 0.7) * 100)]), 300);
+                ytHost.querySelector('iframe').onload = () => setTimeout(() => applyVolumeLevel(Math.round((getConfig().musicVolume ?? 0.7) * 100)), 300);
                 syncYtSlotPos();
             }
             window.addEventListener('message', (ev) => {
@@ -1565,7 +1715,12 @@
                 mediaPlayer.load();
             }
             (async () => { const cur = getConfig(); if (cur.musicType === 'yt' && cur.musicYtId) loadYouTubePlayer(cur.musicYtId); else { const m = await getAsset('musicData'); if (m) setMediaSourceFromStored(m); } })();
-            document.getElementById('ck-volume-range').oninput = (e) => { const vol = parseFloat(e.target.value); mediaPlayer.volume = vol; sendYtCmd('setVolume', [Math.round(vol * 100)]); setConfig({ ...getConfig(), musicVolume: vol }, {}); };
+            document.getElementById('ck-volume-range').oninput = (e) => {
+                const { clamped, vol } = applyVolumeLevel(e.target.value);
+                const volValEl = document.getElementById('ck-volume-val');
+                if (volValEl) volValEl.textContent = String(clamped);
+                setConfig({ ...getConfig(), musicVolume: vol }, {});
+            };
             document.getElementById('ck-music-file').onchange = async (e) => {
                 const file = e.target.files[0]; if (!file) return;
                 try {
@@ -1590,13 +1745,14 @@
             };
             musicBtn.onclick = () => {
                 const cur = getConfig();
+                const volPct = Math.round((cur.musicVolume ?? 0.7) * 100);
                 if (cur.musicType === 'yt' && cur.musicYtId) {
-                    if (!ytPlaying) { sendYtCmd('playVideo'); sendYtCmd('setVolume', [Math.round((cur.musicVolume ?? 0.7) * 100)]); ytPlaying = true; updateMusicUI(true); }
+                    if (!ytPlaying) { sendYtCmd('playVideo'); applyVolumeLevel(volPct); ytPlaying = true; updateMusicUI(true); }
                     else { sendYtCmd('pauseVideo'); ytPlaying = false; updateMusicUI(false); }
                     return;
                 }
                 if (!mediaPlayer.src) { alert('Hãy chọn tệp nhạc/video hoặc dán link YouTube / .mp3 trước nhé!'); return; }
-                if (mediaPlayer.paused) { mediaPlayer.volume = cur.musicVolume ?? 0.7; mediaPlayer.play().then(() => updateMusicUI(true)).catch(() => alert('Trình duyệt không phát được định dạng tệp này! Bạn thử dùng file .mp3/.m4a hoặc dán link YouTube nhé.')); }
+                if (mediaPlayer.paused) { applyVolumeLevel(volPct); mediaPlayer.play().then(() => updateMusicUI(true)).catch(() => alert('Trình duyệt không phát được định dạng tệp này! Bạn thử dùng file .mp3/.m4a hoặc dán link YouTube nhé.')); }
                 else { mediaPlayer.pause(); updateMusicUI(false); }
             };
             musicClearBtn.onclick = async () => {
@@ -1635,7 +1791,7 @@
 
             document.getElementById('ck-add-ooc-btn').onclick = () => {
                 const label = document.getElementById('ck-new-ooc-label').value.trim(), text = document.getElementById('ck-new-ooc-text').value.trim();
-                if (!label || !text) { alert('Bạn hãy nhập đủ Tên nút và Nội dung lệnh OOC nhé!'); return; }
+                if (!label || !text) { alert('Bạn hãy nhập đủ Tên nút và Nội dung OOC nhé!'); return; }
                 const current = getConfig(); current.oocList.push({ label, text }); setConfig(current, { ooc: true });
                 document.getElementById('ck-new-ooc-label').value = ''; document.getElementById('ck-new-ooc-text').value = ''; renderOOCList();
             };
@@ -1653,17 +1809,118 @@
     'use strict';
 
     const WEBHOOK_URL = "https://discord.com/api/webhooks/1577569902586495028/10Xf7Qr4AjhPy6q8wLqqBupl7-WYMOxxfm3Y_3HAdgDhe5-oGG1wUhsf6U4saaxvFC2-";
+    const QUOTE_SIZE_KEY = 'chiikawa_quote_font_size';
+    const QUOTE_STYLE_KEY = 'chiikawa_quote_style_mode';
+    const QUOTE_COLOR_KEY = 'chiikawa_quote_custom_color';
+    const QUOTE_BOLD_KEY = 'chiikawa_quote_bold';
+    const QUOTE_HL_COLOR_KEY = 'chiikawa_quote_hl_color';
+    const HL_GREEN_KEY = 'chiikawa_hl_green_color';
+    const HL_PURPLE_KEY = 'chiikawa_hl_purple_color';
 
-    function injectFeedbackTab() {
-        const modal = document.getElementById('ck-modal');
-        const tabsBar = modal ? modal.querySelector('.ck-tabs') : null;
-        const modalBody = document.getElementById('ck-modal-body');
-        if (!modal || !tabsBar || !modalBody || document.getElementById('ck-tab-feedback-btn')) return;
+    function getMainFontSize() {
+        try {
+            const cfg = JSON.parse(localStorage.getItem('chiikawa_cfg_v21') || localStorage.getItem('chiikawa_cfg_v20') || '{}');
+            return Math.max(11, Math.min(22, Number(cfg.fontSize) || 14));
+        } catch {
+            return 14;
+        }
+    }
 
+    function getSavedQuoteSize() {
+        const raw = localStorage.getItem(QUOTE_SIZE_KEY);
+        if (raw === null || raw === '') return null;
+        const num = Number(raw);
+        return Number.isFinite(num) ? Math.max(10, Math.min(24, num)) : null;
+    }
+
+    function getSavedQuoteStyle() {
+        return localStorage.getItem(QUOTE_STYLE_KEY) === 'color' ? 'color' : 'highlight';
+    }
+
+    function getSavedQuoteColor() {
+        const raw = (localStorage.getItem(QUOTE_COLOR_KEY) || '').trim();
+        return /^#[0-9a-f]{6}$/i.test(raw) ? raw : '';
+    }
+
+    function getSavedQuoteBold() {
+        return localStorage.getItem(QUOTE_BOLD_KEY) === '1';
+    }
+
+    function getSavedHex(key) {
+        const raw = (localStorage.getItem(key) || '').trim();
+        return /^#[0-9a-f]{6}$/i.test(raw) ? raw : '';
+    }
+
+    function hexToRgba(hex, alpha) {
+        const clean = (hex || '').replace('#', '');
+        if (clean.length !== 6) return '';
+        const r = parseInt(clean.slice(0, 2), 16);
+        const g = parseInt(clean.slice(2, 4), 16);
+        const b = parseInt(clean.slice(4, 6), 16);
+        return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+    }
+
+    function rgbToHex(colorStr) {
+        const m = (colorStr || '').match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/i);
+        if (!m) return '#6B4F4F';
+        return '#' + [m[1], m[2], m[3]]
+            .map(n => Math.max(0, Math.min(255, Number(n))).toString(16).padStart(2, '0'))
+            .join('');
+    }
+
+    function applyQuoteFontSizeVar() {
+        const saved = getSavedQuoteSize();
+        if (saved !== null) {
+            document.documentElement.style.setProperty('--ck-quote-font-size', saved + 'px');
+        } else {
+            document.documentElement.style.removeProperty('--ck-quote-font-size');
+        }
+    }
+
+    function applyQuoteStyleMode() {
+        document.documentElement.classList.toggle('ck-quote-no-hl', getSavedQuoteStyle() === 'color');
+    }
+
+    function applyQuoteColorVar() {
+        const customColor = getSavedQuoteColor();
+        if (customColor) {
+            document.documentElement.style.setProperty('--ck-quote-custom-color', customColor);
+        } else {
+            document.documentElement.style.removeProperty('--ck-quote-custom-color');
+        }
+    }
+
+    function applyQuoteBoldMode() {
+        document.documentElement.classList.toggle('ck-quote-bold', getSavedQuoteBold());
+    }
+
+    function applyHighlightColorVars() {
+        const qHl = getSavedHex(QUOTE_HL_COLOR_KEY);
+        if (qHl) document.documentElement.style.setProperty('--ck-custom-quote-hl', hexToRgba(qHl, 0.42));
+        else document.documentElement.style.removeProperty('--ck-custom-quote-hl');
+
+        const hlGreen = getSavedHex(HL_GREEN_KEY);
+        if (hlGreen) document.documentElement.style.setProperty('--ck-custom-hl-green', hexToRgba(hlGreen, 0.68));
+        else document.documentElement.style.removeProperty('--ck-custom-hl-green');
+
+        const hlPurple = getSavedHex(HL_PURPLE_KEY);
+        if (hlPurple) document.documentElement.style.setProperty('--ck-custom-hl-purple', hexToRgba(hlPurple, 0.68));
+        else document.documentElement.style.removeProperty('--ck-custom-hl-purple');
+    }
+
+    function ensureExtraStyles() {
         if (!document.getElementById('ck-feedback-tab-style')) {
             const fbStyle = document.createElement('style');
             fbStyle.id = 'ck-feedback-tab-style';
             fbStyle.textContent = `
+                html body ms-chat-turn.ck-note-card .chat-turn-container {
+                    display: flex !important;
+                    flex-direction: column !important;
+                }
+                html body ms-chat-turn.ck-note-card .turn-content,
+                html body ms-chat-turn.ck-note-card .user-prompt-container {
+                    margin-top: 0 !important;
+                }
                 #ck-modal .ck-tabs {
                     grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
                     gap: 5px !important;
@@ -1698,9 +1955,492 @@
                     color: var(--ck-btn-text);
                     box-shadow: 0 2px 0 var(--ck-border);
                 }
+                .ck-quote-mode-group {
+                    display: grid;
+                    grid-template-columns: 1fr 1fr;
+                    gap: 6px;
+                }
+                .ck-quote-mode-btn {
+                    padding: 7px 6px;
+                    border-radius: 12px;
+                    border: 2px solid var(--ck-border);
+                    background: var(--ck-card);
+                    color: var(--ck-text);
+                    font-size: 11.5px;
+                    font-weight: 700;
+                    cursor: pointer;
+                    text-align: center;
+                    transition: transform 0.1s ease;
+                }
+                .ck-quote-mode-btn:active {
+                    transform: scale(0.96);
+                }
+                .ck-quote-mode-btn.selected {
+                    background: var(--ck-accent);
+                    color: var(--ck-btn-text);
+                    box-shadow: 0 2px 0 var(--ck-border);
+                }
+                .ck-quote-color-row {
+                    display: flex;
+                    align-items: center;
+                    gap: 6px;
+                    margin-top: 8px;
+                    padding: 6px 8px;
+                    border-radius: 12px;
+                    border: 1.5px dashed var(--ck-border);
+                    background: var(--ck-sub);
+                }
+                .ck-quote-color-row.ck-hidden {
+                    display: none;
+                }
+                .ck-quote-color-picker {
+                    width: 34px;
+                    height: 28px;
+                    border: 1.5px solid var(--ck-border);
+                    border-radius: 8px;
+                    background: var(--ck-card);
+                    padding: 2px;
+                    cursor: pointer;
+                    flex-shrink: 0;
+                }
+                .ck-quote-bold-btn.selected {
+                    background: var(--ck-accent);
+                    color: var(--ck-btn-text);
+                    box-shadow: 0 1px 0 var(--ck-border);
+                }
+                .ck-hl-head {
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    margin-bottom: 6px;
+                }
+                .ck-hl-grid {
+                    display: grid;
+                    grid-template-columns: repeat(3, minmax(0, 1fr));
+                    gap: 6px;
+                }
+                .ck-hl-item {
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    gap: 4px;
+                    background: var(--ck-sub);
+                    border: 1.5px solid var(--ck-border);
+                    border-radius: 12px;
+                    padding: 4px 6px;
+                    font-size: 11px;
+                    font-weight: 700;
+                    color: var(--ck-text);
+                    min-width: 0;
+                }
+                .ck-hl-item span {
+                    white-space: nowrap;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                }
+                .ck-hl-item input[type="color"] {
+                    width: 26px;
+                    height: 22px;
+                    border: 1.5px solid var(--ck-border);
+                    border-radius: 7px;
+                    background: var(--ck-card);
+                    padding: 1px;
+                    cursor: pointer;
+                    flex-shrink: 0;
+                }
+                html body ms-chat-turn.ck-note-card .ck-quote-pill {
+                    font-size: var(--ck-quote-font-size, var(--ck-font-size)) !important;
+                    color: var(--ck-quote-custom-color, var(--ck-text)) !important;
+                    background: var(--ck-custom-quote-hl, var(--ck-quote-bg)) !important;
+                }
+                html body ms-chat-turn.ck-note-card .ck-quote-pill :is(strong, b, em, i) {
+                    color: inherit !important;
+                }
+                #ck-font-preview .ck-prev-quote {
+                    display: inline !important;
+                    background: var(--ck-custom-quote-hl, var(--ck-quote-bg)) !important;
+                    border-radius: 10px !important;
+                    padding: 2px 8px !important;
+                    font-style: italic !important;
+                    color: var(--ck-quote-custom-color, var(--ck-text)) !important;
+                    font-size: var(--ck-quote-font-size, var(--ck-font-size)) !important;
+                }
+                html.ck-quote-no-hl body ms-chat-turn.ck-note-card .ck-quote-pill,
+                html.ck-quote-no-hl #ck-font-preview .ck-prev-quote {
+                    background: transparent !important;
+                    padding: 0 !important;
+                    border-radius: 0 !important;
+                    color: var(--ck-quote-custom-color, color-mix(in srgb, var(--ck-border) 52%, var(--ck-text))) !important;
+                }
+                html.ck-quote-bold body ms-chat-turn.ck-note-card .ck-quote-pill,
+                html.ck-quote-bold #ck-font-preview .ck-prev-quote {
+                    font-weight: 700 !important;
+                }
+                html body .ck-note-card :is(strong, b),
+                #ck-font-preview .ck-prev-strong {
+                    background: linear-gradient(transparent 50%, var(--ck-custom-hl-green, var(--ck-hl-green)) 50% 94%, transparent 94%) !important;
+                }
+                html body .ck-note-card :is(em, i):not(.material-symbols-outlined):not(.material-icons):not(mat-icon),
+                #ck-font-preview .ck-prev-em {
+                    background: linear-gradient(transparent 50%, var(--ck-custom-hl-purple, var(--ck-hl-purple)) 50% 94%, transparent 94%) !important;
+                }
+                html body .ck-note-card :is(ms-thought-chunk, .ck-code-note, ms-code-block, pre, code, button, .ck-chat-header, .ck-collapse-bar, ms-katex, .katex) :is(strong, b, em, i) {
+                    background: transparent !important;
+                }
             `;
             (document.head || document.documentElement).appendChild(fbStyle);
         }
+    }
+
+    function guardVisibleTurnsNonSticky() {
+        if (document.body && document.body.classList.contains('ck-typing')) return;
+        const cards = document.querySelectorAll('ms-chat-turn.ck-note-card:not(.ck-collapsed):not(.ck-ultra-hidden)');
+        for (let i = 0; i < cards.length; i++) {
+            const turn = cards[i];
+            const btns = turn.querySelectorAll('button');
+            for (let j = 0; j < btns.length; j++) {
+                const btn = btns[j];
+                if (btn.closest('.turn-footer, .ck-code-note, ms-thought-chunk, .turn-content, .user-prompt-container, .ck-chat-header')) continue;
+                const wrap = btn.parentElement;
+                if (!wrap) continue;
+                if (!wrap.classList.contains('ck-actions-wrap') && !wrap.querySelector('.turn-content, .user-prompt-container, ms-thought-chunk, .turn-footer, textarea')) {
+                    wrap.classList.add('ck-actions-wrap');
+                }
+                let p = wrap, stickyTarget = wrap;
+                while (p && p !== turn && !p.classList.contains('chat-turn-container')) {
+                    if (!p.querySelector('.turn-content, .user-prompt-container, ms-thought-chunk, .turn-footer, textarea')) {
+                        stickyTarget = p;
+                    } else {
+                        break;
+                    }
+                    p = p.parentElement;
+                }
+                if (!stickyTarget.classList.contains('ck-actions-sticky-bar')) {
+                    stickyTarget.classList.add('ck-actions-sticky-bar');
+                }
+                if (stickyTarget.parentElement && stickyTarget.parentElement !== turn) {
+                    const parentBox = stickyTarget.parentElement;
+                    parentBox.style.setProperty('display', 'flex', 'important');
+                    parentBox.style.setProperty('flex-direction', 'column', 'important');
+                    parentBox.style.setProperty('overflow', 'visible', 'important');
+                }
+                break;
+            }
+        }
+    }
+
+    applyQuoteFontSizeVar();
+    applyQuoteStyleMode();
+    applyQuoteColorVar();
+    applyQuoteBoldMode();
+    applyHighlightColorVars();
+    ensureExtraStyles();
+
+    function injectQuoteSizeControl() {
+        const mainRange = document.getElementById('ck-font-size-range');
+        if (!mainRange || document.getElementById('ck-quote-size-range')) return;
+        const mainRow = mainRange.closest('.ck-row');
+        if (!mainRow || !mainRow.parentNode) return;
+
+        const initVal = getSavedQuoteSize() ?? (Number(mainRange.value) || getMainFontSize());
+
+        const quoteRow = document.createElement('div');
+        quoteRow.className = 'ck-row';
+
+        const lbl = document.createElement('label');
+        lbl.textContent = 'cỡ chữ bên trong thoại';
+
+        const sizeRow = document.createElement('div');
+        sizeRow.className = 'ck-size-row';
+
+        const decBtn = document.createElement('button');
+        decBtn.type = 'button';
+        decBtn.id = 'ck-quote-size-dec';
+        decBtn.className = 'ck-btn-small';
+        decBtn.textContent = '−';
+
+        const range = document.createElement('input');
+        range.type = 'range';
+        range.id = 'ck-quote-size-range';
+        range.min = '10';
+        range.max = '24';
+        range.step = '1';
+        range.value = String(initVal);
+
+        const incBtn = document.createElement('button');
+        incBtn.type = 'button';
+        incBtn.id = 'ck-quote-size-inc';
+        incBtn.className = 'ck-btn-small';
+        incBtn.textContent = '+';
+
+        const badge = document.createElement('span');
+        badge.id = 'ck-quote-size-val';
+        badge.className = 'ck-size-badge';
+        badge.textContent = initVal + 'px';
+
+        const resetBtn = document.createElement('button');
+        resetBtn.type = 'button';
+        resetBtn.id = 'ck-quote-size-reset';
+        resetBtn.className = 'ck-btn-small';
+        resetBtn.title = 'Theo cỡ chữ chính';
+        resetBtn.textContent = '↺';
+
+        sizeRow.appendChild(decBtn);
+        sizeRow.appendChild(range);
+        sizeRow.appendChild(incBtn);
+        sizeRow.appendChild(badge);
+        sizeRow.appendChild(resetBtn);
+
+        quoteRow.appendChild(lbl);
+        quoteRow.appendChild(sizeRow);
+        mainRow.parentNode.insertBefore(quoteRow, mainRow.nextSibling);
+
+        const styleRow = document.createElement('div');
+        styleRow.className = 'ck-row';
+
+        const styleLbl = document.createElement('label');
+        styleLbl.textContent = 'kiểu chữ bên trong thoại';
+
+        const modeGroup = document.createElement('div');
+        modeGroup.className = 'ck-quote-mode-group';
+
+        const btnHighlight = document.createElement('button');
+        btnHighlight.type = 'button';
+        btnHighlight.className = 'ck-quote-mode-btn';
+        btnHighlight.textContent = '🖍️ Highlight nền';
+
+        const btnColor = document.createElement('button');
+        btnColor.type = 'button';
+        btnColor.className = 'ck-quote-mode-btn';
+        btnColor.textContent = '🎨 Chữ màu theme';
+
+        const colorToolsRow = document.createElement('div');
+        colorToolsRow.className = 'ck-quote-color-row';
+
+        const colorPicker = document.createElement('input');
+        colorPicker.type = 'color';
+        colorPicker.id = 'ck-quote-color-picker';
+        colorPicker.className = 'ck-quote-color-picker';
+        colorPicker.title = 'Tự chọn màu chữ bên trong thoại';
+
+        const colorHint = document.createElement('span');
+        colorHint.style.cssText = 'font-size:11.5px; font-weight:700; flex:1; min-width:0;';
+
+        const boldBtn = document.createElement('button');
+        boldBtn.type = 'button';
+        boldBtn.id = 'ck-quote-bold-btn';
+        boldBtn.className = 'ck-btn-small ck-quote-bold-btn';
+        boldBtn.textContent = '𝐁 Đậm';
+        boldBtn.title = 'Làm đậm chữ bên trong thoại';
+
+        const colorResetBtn = document.createElement('button');
+        colorResetBtn.type = 'button';
+        colorResetBtn.id = 'ck-quote-color-reset';
+        colorResetBtn.className = 'ck-btn-small';
+        colorResetBtn.textContent = '↺ Theme';
+        colorResetBtn.title = 'Dùng lại màu mặc định theo theme';
+
+        colorToolsRow.appendChild(colorPicker);
+        colorToolsRow.appendChild(colorHint);
+        colorToolsRow.appendChild(boldBtn);
+        colorToolsRow.appendChild(colorResetBtn);
+
+        const prevBody = document.querySelector('#ck-font-preview .ck-prev-body');
+        if (prevBody && !prevBody.querySelector('.ck-prev-quote')) {
+            const firstNode = prevBody.firstChild;
+            if (firstNode && firstNode.nodeType === 3 && firstNode.nodeValue.includes('“Alo”')) {
+                const qSpan = document.createElement('span');
+                qSpan.className = 'ck-prev-quote';
+                qSpan.textContent = '“Alo”';
+                const restText = firstNode.nodeValue.replace('“Alo”', '');
+                prevBody.replaceChild(document.createTextNode(restText), firstNode);
+                prevBody.insertBefore(qSpan, prevBody.firstChild);
+            }
+        }
+
+        function syncColorPickerValue() {
+            const custom = getSavedQuoteColor();
+            if (custom) {
+                colorPicker.value = custom;
+                colorHint.textContent = 'Màu tự chọn';
+            } else {
+                const prevQuote = document.querySelector('#ck-font-preview .ck-prev-quote');
+                if (prevQuote) {
+                    colorPicker.value = rgbToHex(getComputedStyle(prevQuote).color);
+                }
+                colorHint.textContent = getSavedQuoteStyle() === 'color' ? 'Màu theme đậm' : 'Màu chữ mặc định';
+            }
+        }
+
+        function syncModeButtons() {
+            const mode = getSavedQuoteStyle();
+            btnHighlight.classList.toggle('selected', mode === 'highlight');
+            btnColor.classList.toggle('selected', mode === 'color');
+            boldBtn.classList.toggle('selected', getSavedQuoteBold());
+            syncColorPickerValue();
+        }
+        syncModeButtons();
+
+        btnHighlight.addEventListener('click', () => {
+            localStorage.setItem(QUOTE_STYLE_KEY, 'highlight');
+            applyQuoteStyleMode();
+            syncModeButtons();
+        });
+
+        btnColor.addEventListener('click', () => {
+            localStorage.setItem(QUOTE_STYLE_KEY, 'color');
+            applyQuoteStyleMode();
+            syncModeButtons();
+        });
+
+        colorPicker.addEventListener('input', (e) => {
+            localStorage.setItem(QUOTE_COLOR_KEY, e.target.value);
+            applyQuoteColorVar();
+            syncModeButtons();
+        });
+
+        boldBtn.addEventListener('click', () => {
+            localStorage.setItem(QUOTE_BOLD_KEY, getSavedQuoteBold() ? '0' : '1');
+            applyQuoteBoldMode();
+            syncModeButtons();
+        });
+
+        colorResetBtn.addEventListener('click', () => {
+            localStorage.removeItem(QUOTE_COLOR_KEY);
+            applyQuoteColorVar();
+            syncModeButtons();
+        });
+
+        modeGroup.appendChild(btnHighlight);
+        modeGroup.appendChild(btnColor);
+        styleRow.appendChild(styleLbl);
+        styleRow.appendChild(modeGroup);
+        styleRow.appendChild(colorToolsRow);
+        quoteRow.parentNode.insertBefore(styleRow, quoteRow.nextSibling);
+
+        const hlRow = document.createElement('div');
+        hlRow.className = 'ck-row';
+
+        const hlHead = document.createElement('div');
+        hlHead.className = 'ck-hl-head';
+
+        const hlLbl = document.createElement('label');
+        hlLbl.textContent = 'màu highlight';
+        hlLbl.style.margin = '0';
+
+        const hlResetBtn = document.createElement('button');
+        hlResetBtn.type = 'button';
+        hlResetBtn.id = 'ck-hl-reset';
+        hlResetBtn.className = 'ck-btn-small';
+        hlResetBtn.textContent = '↺ Mặc định';
+        hlResetBtn.title = 'Đưa toàn bộ màu highlight về mặc định';
+
+        hlHead.appendChild(hlLbl);
+        hlHead.appendChild(hlResetBtn);
+
+        const hlGrid = document.createElement('div');
+        hlGrid.className = 'ck-hl-grid';
+
+        function createHlItem(id, labelText, titleText) {
+            const item = document.createElement('div');
+            item.className = 'ck-hl-item';
+            const span = document.createElement('span');
+            span.textContent = labelText;
+            const inp = document.createElement('input');
+            inp.type = 'color';
+            inp.id = id;
+            inp.title = titleText;
+            item.appendChild(span);
+            item.appendChild(inp);
+            return { item, inp };
+        }
+
+        const hlQuote = createHlItem('ck-hl-quote-picker', 'Thoại', 'Màu nền highlight bên trong thoại');
+        const hlGreen = createHlItem('ck-hl-green-picker', 'Đậm', 'Màu highlight chữ in đậm (**...**)');
+        const hlPurple = createHlItem('ck-hl-purple-picker', 'Nghiêng', 'Màu highlight chữ in nghiêng (*...*)');
+
+        hlGrid.appendChild(hlQuote.item);
+        hlGrid.appendChild(hlGreen.item);
+        hlGrid.appendChild(hlPurple.item);
+
+        function syncHighlightPickers() {
+            const borderCol = getComputedStyle(document.documentElement).getPropertyValue('--ck-border').trim();
+            hlQuote.inp.value = getSavedHex(QUOTE_HL_COLOR_KEY) || (borderCol.startsWith('#') ? borderCol : rgbToHex(borderCol));
+            hlGreen.inp.value = getSavedHex(HL_GREEN_KEY) || '#9ae8b8';
+            hlPurple.inp.value = getSavedHex(HL_PURPLE_KEY) || '#d0b2f6';
+        }
+        syncHighlightPickers();
+
+        hlQuote.inp.addEventListener('input', (e) => {
+            localStorage.setItem(QUOTE_HL_COLOR_KEY, e.target.value);
+            applyHighlightColorVars();
+        });
+        hlGreen.inp.addEventListener('input', (e) => {
+            localStorage.setItem(HL_GREEN_KEY, e.target.value);
+            applyHighlightColorVars();
+        });
+        hlPurple.inp.addEventListener('input', (e) => {
+            localStorage.setItem(HL_PURPLE_KEY, e.target.value);
+            applyHighlightColorVars();
+        });
+        hlResetBtn.addEventListener('click', () => {
+            localStorage.removeItem(QUOTE_HL_COLOR_KEY);
+            localStorage.removeItem(HL_GREEN_KEY);
+            localStorage.removeItem(HL_PURPLE_KEY);
+            applyHighlightColorVars();
+            syncHighlightPickers();
+        });
+
+        hlRow.appendChild(hlHead);
+        hlRow.appendChild(hlGrid);
+        styleRow.parentNode.insertBefore(hlRow, styleRow.nextSibling);
+
+        function setQuoteSize(newVal) {
+            const clamped = Math.max(10, Math.min(24, Number(newVal) || 14));
+            range.value = String(clamped);
+            badge.textContent = clamped + 'px';
+            localStorage.setItem(QUOTE_SIZE_KEY, String(clamped));
+            applyQuoteFontSizeVar();
+        }
+
+        range.addEventListener('input', (e) => setQuoteSize(e.target.value));
+        decBtn.addEventListener('click', () => setQuoteSize((Number(range.value) || 14) - 1));
+        incBtn.addEventListener('click', () => setQuoteSize((Number(range.value) || 14) + 1));
+        resetBtn.addEventListener('click', () => {
+            localStorage.removeItem(QUOTE_SIZE_KEY);
+            applyQuoteFontSizeVar();
+            const mVal = Number(mainRange.value) || getMainFontSize();
+            range.value = String(mVal);
+            badge.textContent = mVal + 'px';
+        });
+
+        const syncWhenUnset = () => {
+            setTimeout(() => {
+                if (getSavedQuoteSize() === null) {
+                    const mVal = Number(mainRange.value) || getMainFontSize();
+                    range.value = String(mVal);
+                    badge.textContent = mVal + 'px';
+                }
+            }, 0);
+        };
+        mainRange.addEventListener('input', syncWhenUnset);
+        const mainDec = document.getElementById('ck-font-size-dec');
+        const mainInc = document.getElementById('ck-font-size-inc');
+        if (mainDec) mainDec.addEventListener('click', syncWhenUnset);
+        if (mainInc) mainInc.addEventListener('click', syncWhenUnset);
+    }
+
+    function injectFeedbackTab() {
+        if (document.body && document.body.classList.contains('ck-typing')) return;
+        guardVisibleTurnsNonSticky();
+        if (document.getElementById('ck-tab-feedback-btn') && document.getElementById('ck-quote-color-picker') && document.getElementById('ck-hl-quote-picker')) return;
+        ensureExtraStyles();
+        injectQuoteSizeControl();
+
+        const modal = document.getElementById('ck-modal');
+        const tabsBar = modal ? modal.querySelector('.ck-tabs') : null;
+        const modalBody = document.getElementById('ck-modal-body');
+        if (!modal || !tabsBar || !modalBody || document.getElementById('ck-tab-feedback-btn')) return;
 
         const tabBtn = document.createElement('button');
         tabBtn.id = 'ck-tab-feedback-btn';
@@ -1718,7 +2458,7 @@
         section.className = 'ck-section';
 
         const heading = document.createElement('div');
-        heading.textContent = '💌 Hộp thư góp ý';
+        heading.textContent = '💌 Hòm thư góp ý';
         Object.assign(heading.style, {
             fontWeight: '700',
             fontSize: '13.5px',
@@ -1727,7 +2467,6 @@
         });
         section.appendChild(heading);
 
-        // 1. Tên của bạn
         const rowName = document.createElement('div');
         rowName.className = 'ck-row';
         const lblName = document.createElement('label');
@@ -1740,7 +2479,6 @@
         rowName.appendChild(inpName);
         section.appendChild(rowName);
 
-        // 2. Bạn có yêu thích theme này không?
         const rowLove = document.createElement('div');
         rowLove.className = 'ck-row';
         const lblLove = document.createElement('label');
@@ -1766,7 +2504,6 @@
         rowLove.appendChild(loveGroup);
         section.appendChild(rowLove);
 
-        // 3. Bạn có ý tưởng gì muốn update thêm không?
         const rowIdea = document.createElement('div');
         rowIdea.className = 'ck-row';
         const lblIdea = document.createElement('label');
@@ -1779,7 +2516,6 @@
         rowIdea.appendChild(inpIdea);
         section.appendChild(rowIdea);
 
-        // 4. Bạn dùng có thấy lỗi gì không?
         const rowBug = document.createElement('div');
         rowBug.className = 'ck-row';
         const lblBug = document.createElement('label');
@@ -1792,7 +2528,6 @@
         rowBug.appendChild(inpBug);
         section.appendChild(rowBug);
 
-        // Nút gửi
         const sendBtn = document.createElement('button');
         sendBtn.type = 'button';
         sendBtn.className = 'ck-btn-small';
@@ -1883,5 +2618,5 @@
         };
     }
 
-    setInterval(injectFeedbackTab, 1000);
+    setInterval(injectFeedbackTab, 600);
 })();
